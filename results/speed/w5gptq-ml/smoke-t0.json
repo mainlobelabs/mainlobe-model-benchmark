@@ -1,0 +1,90 @@
+{
+ "a": {
+  "id": "chatcmpl-9c94eef06ef683580258efd7",
+  "object": "chat.completion",
+  "created": 1796427583,
+  "model": "q4m-w5gptq-ml",
+  "system_fingerprint": "radiance-1.10.0",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 33,
+   "completion_tokens": 35,
+   "total_tokens": 68,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 33,
+   "prompt_ms": 19.618152,
+   "prompt_per_token_ms": 0.5944894545454545,
+   "prompt_per_second": 1682.1156243462688,
+   "predicted_n": 35,
+   "predicted_ms": 115.33476599999999,
+   "predicted_per_token_ms": 3.3921989999999997,
+   "predicted_per_second": 294.79402594010554,
+   "ttft_ms": 27.609626,
+   "total_ms": 142.944392,
+   "draft_n": 33,
+   "draft_n_accepted": 23
+  }
+ },
+ "b": {
+  "id": "chatcmpl-e7e0f946fad11183bda06d98",
+  "object": "chat.completion",
+  "created": 1796427583,
+  "model": "q4m-w5gptq-ml",
+  "system_fingerprint": "radiance-1.10.0",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 33,
+   "completion_tokens": 35,
+   "total_tokens": 68,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 33,
+   "prompt_ms": 19.557461,
+   "prompt_per_token_ms": 0.5926503333333333,
+   "prompt_per_second": 1687.3355902384262,
+   "predicted_n": 35,
+   "predicted_ms": 115.429119,
+   "predicted_per_token_ms": 3.394974088235294,
+   "predicted_per_second": 294.55305814124773,
+   "ttft_ms": 27.895989,
+   "total_ms": 143.325108,
+   "draft_n": 33,
+   "draft_n_accepted": 23
+  }
+ }
+}

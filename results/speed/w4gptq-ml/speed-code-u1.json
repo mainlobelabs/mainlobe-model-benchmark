@@ -1,0 +1,1 @@
+{"label": "w4gptq-ml-code-u1", "users": 1, "temp": 1.0, "kind": "code", "tokens": 1024, "wall_s": 4.7, "total_tps": 217.8, "per_req_tps": 217.8, "steps": 421, "ms_step": 11.08, "tok_step_user": 2.432, "pos_accept": {"0": 0.846, "1": 0.534, "2": 0.3}}

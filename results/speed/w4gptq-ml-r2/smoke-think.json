@@ -1,0 +1,45 @@
+{
+ "id": "chatcmpl-d2bc3af0c625721472de2534",
+ "object": "chat.completion",
+ "created": 1796411968,
+ "model": "q4m-w4gptq-ml-r2",
+ "system_fingerprint": "radiance-1.10.0",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": "**205**",
+    "reasoning_content": "From 09:40 to 13:05.\n\n09:40 to 13:40 would be 4 hours = 240 minutes. But 13:05 is 35 minutes before 13:40, so 240 - 35 = 205 minutes.\n\nCheck: 09:40 to 13:05 = 3h 25m = 205 minutes."
+   },
+   "logprobs": null,
+   "finish_reason": "stop"
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 58,
+  "completion_tokens": 114,
+  "total_tokens": 172,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 108
+  }
+ },
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 58,
+  "prompt_ms": 25.209343999999998,
+  "prompt_per_token_ms": 0.4346438620689655,
+  "prompt_per_second": 2300.7342039523123,
+  "predicted_n": 114,
+  "predicted_ms": 416.643265,
+  "predicted_per_token_ms": 3.687108539823009,
+  "predicted_per_second": 271.21523253231993,
+  "ttft_ms": 32.914564999999996,
+  "total_ms": 449.55782999999997,
+  "draft_n": 123,
+  "draft_n_accepted": 72
+ }
+}

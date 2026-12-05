@@ -1,0 +1,35 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "qwen4-35b-a3b-bf16",
+   "object": "model",
+   "created": 1796383187,
+   "owned_by": "radiance",
+   "max_model_len": 262144,
+   "root": "/models/q4m-bf16.rad",
+   "capabilities": {
+    "chat": true,
+    "tools": true,
+    "reasoning": true,
+    "grammar": true,
+    "embedding": false,
+    "image": true,
+    "video": true,
+    "audio": false,
+    "logprobs": true,
+    "image_generation": false,
+    "image_edit": false,
+    "audio_generation": false,
+    "video_generation": false,
+    "reasoning_efforts": [
+     "none",
+     "minimal",
+     "low",
+     "high",
+     "xhigh"
+    ]
+   }
+  }
+ ]
+}

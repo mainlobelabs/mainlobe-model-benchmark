@@ -1,0 +1,3 @@
+Implement the `sheet` package described in SPEC.md in this directory (Python 3.12, standard library only).
+
+The tests in tests/ are only a small sample. Your implementation will be graded against a much larger hidden test suite that covers everything in SPEC.md, including the exact output formats, error values and edge cases. Work until you are confident that every requirement in the spec is met: write your own tests, run them, and fix any problems you find. Do not modify SPEC.md.

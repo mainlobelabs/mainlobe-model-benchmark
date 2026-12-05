@@ -1,0 +1,1 @@
+{"label": "abl-w4gptq-ml-code-u8", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 8.29, "total_tps": 987.9, "per_req_tps": 126.8, "steps": 427, "ms_step": 19.19, "tok_step_user": 2.398, "pos_accept": {"0": 0.872, "1": 0.536, "2": 0.29}}

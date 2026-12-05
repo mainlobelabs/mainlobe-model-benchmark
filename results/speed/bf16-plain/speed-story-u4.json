@@ -1,0 +1,1 @@
+{"label": "bf16-story-u4", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 20.87, "total_tps": 196.3, "per_req_tps": 49.9, "steps": 587, "ms_step": 35.33, "tok_step_user": 1.744, "pos_accept": {"0": 0.581, "1": 0.308, "2": 0.151}}

@@ -1,0 +1,55 @@
+{
+ "id": "chatcmpl-6a4956fcab4b976cc4134317",
+ "object": "chat.completion",
+ "created": 1796411968,
+ "model": "q4m-w4gptq-ml-r2",
+ "system_fingerprint": "radiance-1.10.0",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "The user asks for weather in Melbourne in Celsius.",
+    "tool_calls": [
+     {
+      "id": "call_4f9e06079b2c6acb2965f885",
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "arguments": "{\"city\":\"Melbourne\",\"unit\":\"celsius\"}"
+      }
+     }
+    ]
+   },
+   "logprobs": null,
+   "finish_reason": "tool_calls"
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 205,
+  "completion_tokens": 51,
+  "total_tokens": 256,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 11
+  }
+ },
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 205,
+  "prompt_ms": 38.279906,
+  "prompt_per_token_ms": 0.1867312487804878,
+  "prompt_per_second": 5355.290057399828,
+  "predicted_n": 51,
+  "predicted_ms": 188.518906,
+  "predicted_per_token_ms": 3.7703781199999997,
+  "predicted_per_second": 265.2253880573655,
+  "ttft_ms": 140.145005,
+  "total_ms": 328.663911,
+  "draft_n": 54,
+  "draft_n_accepted": 32
+ }
+}

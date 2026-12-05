@@ -1,0 +1,35 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "q4m-abl-w4gptq-ml",
+   "object": "model",
+   "created": 1796411875,
+   "owned_by": "radiance",
+   "max_model_len": 262144,
+   "root": "$ML_WORK/rad/abl-w4gptq/abl-w4gptq.rad",
+   "capabilities": {
+    "chat": true,
+    "tools": true,
+    "reasoning": true,
+    "grammar": true,
+    "embedding": false,
+    "image": true,
+    "video": true,
+    "audio": false,
+    "logprobs": true,
+    "image_generation": false,
+    "image_edit": false,
+    "audio_generation": false,
+    "video_generation": false,
+    "reasoning_efforts": [
+     "none",
+     "minimal",
+     "low",
+     "high",
+     "xhigh"
+    ]
+   }
+  }
+ ]
+}

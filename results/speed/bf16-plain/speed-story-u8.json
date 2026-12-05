@@ -1,0 +1,1 @@
+{"label": "bf16-story-u8", "users": 8, "temp": 1.0, "kind": "story", "tokens": 8192, "wall_s": 27.99, "total_tps": 292.7, "per_req_tps": 37.4, "steps": 579, "ms_step": 48.06, "tok_step_user": 1.769, "pos_accept": {"0": 0.605, "1": 0.308, "2": 0.197}}

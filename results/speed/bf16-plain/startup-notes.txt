@@ -1,0 +1,30 @@
+I placement: token embedding (485.00 MiB a rank) ram (default): pinned in host memory and read over the link in place, so its VRAM goes to the KV cache and the experts
+I placement: n-gram table (38.15 GiB) ram: as asked
+I placement: encoder towers (852.18 MiB a rank) ram: pinned in host memory, read over the link once an image, their VRAM the KV cache's
+  elastic             26.32 GiB   the experts keep what the host pool cannot hold; the cache takes the rest
+    experts           12.62 GiB   48% of it
+    kv cache          12.86 GiB   49% of it -- backs 8 sequences all at 262144 tokens at once, which is the worst case and
+    prefill staging  863.46 MiB   out of the experts: two buffers of one layer's non-resident experts,
+  vram_weights        15.22 GiB   static + experts
+I[0] pools:
+vram_weights    15.22 GiB budget,        0 B used,  15.22 GiB free
+host_pool       37.31 GiB budget,        0 B used,  37.31 GiB free
+I[0] placement: 'token_embd.weight' (485.00 MiB) in the pinned host pool, read in place (--embedding-placement ram, the default)
+I[0] placement: the encoder towers, 36 units (852.18 MiB), in the pinned host pool, read in place (--vision-tower-placement ram)
+I[1] pools:
+vram_weights    15.22 GiB budget,        0 B used,  15.22 GiB free
+host_pool       37.31 GiB budget,        0 B used,  37.31 GiB free
+I[1] placement: 'token_embd.weight' (485.00 MiB) in the pinned host pool, read in place (--embedding-placement ram, the default)
+I[1] placement: the encoder towers, 36 units (852.18 MiB), in the pinned host pool, read in place (--vision-tower-placement ram)
+I[0] placement: n-gram table copied into pinned memory the cards read, 38.15 GiB in 29.9 s
+I[0] prefill staging: a 863.46 MiB ring at the top of the arena; a step of more than 1024 tokens copies the pooled experts of 40 routed layers onto the card up to 3 layers ahead of the layers that read them
+I kv: the cache can grow to 12.86 GiB a card -- 2097304 tokens of context, 8.0 sessions at 262144 -- with every block it lends the experts taken back; 493.05 MiB of that is per-sequence state, and up to 12.31 GiB is lent to the experts while no request holds it
+I device allocations: 182 totalling 36.63 GiB, of which 56.16 GiB is the two pools -- the rest is the activation arena and the step staging. Anything on the card past this is the driver or a kernel plugin's own hipMalloc, which this cannot see.
+I scheduler: --prefill-span: a prefill spans when it is 16384 tokens or longer -- routed experts are read from host memory, and the arena a spanned step takes is room they lose for it
+I   --embedding-placement              ram                                         [auto]
+I                                        the table is 485.00 MiB a rank: pinned in host memory and read over the link in place, so its VRAM goes to the KV cache and the experts
+I   --vision-tower-placement           ram                                         [command line]
+I   --ngram-placement                  ram                                         [command line]
+I   --placement                        expert_tiered                               [command line]
+I   --debug-placement                  off                                         [default]
+I   vram split                         weights 15.22 GiB (experts 12.62 GiB of it), KV cache 12.86 GiB, a card

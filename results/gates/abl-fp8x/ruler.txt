@@ -1,0 +1,8 @@
+== $ML_DATA/pipeline/out/orca/ruler.replies.jsonl  (5 replies ended at max_tokens)
+    32K  mean 0.933 | niah_multikey 1.00 (n=5) | vt 1.00 (n=5, prec 1.00) | cwe 0.80 (n=5)
+   128K  mean 0.800 | niah_multikey 1.00 (n=5) | vt 1.00 (n=5, prec 1.00) | cwe 0.40 (n=5)
+   240K  mean 0.933 | niah_multikey 1.00 (n=5) | vt 1.00 (n=5, prec 1.00) | cwe 0.80 (n=5)
+== $ML_WORK/gates/abl-fp8x/ruler.replies.jsonl  (1 replies ended at max_tokens)
+    32K  mean 1.000 | niah_multikey 1.00 (n=5) | vt 1.00 (n=5, prec 1.00) | cwe 1.00 (n=5)
+   128K  mean 0.880 | niah_multikey 1.00 (n=5) | vt 0.84 (n=5, prec 0.63) | cwe 0.80 (n=5)
+   240K  mean 1.000 | niah_multikey 1.00 (n=5) | vt 1.00 (n=5, prec 0.73) | cwe 1.00 (n=5)

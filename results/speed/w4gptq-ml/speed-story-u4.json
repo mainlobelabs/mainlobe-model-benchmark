@@ -1,0 +1,1 @@
+{"label": "w4gptq-ml-story-u4", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 12.41, "total_tps": 330.0, "per_req_tps": 83.3, "steps": 589, "ms_step": 20.95, "tok_step_user": 1.739, "pos_accept": {"0": 0.566, "1": 0.3, "2": 0.155}}

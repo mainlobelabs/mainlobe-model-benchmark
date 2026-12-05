@@ -1,0 +1,45 @@
+{
+ "id": "chatcmpl-ac18bf9063da368a263841dc",
+ "object": "chat.completion",
+ "created": 1796383189,
+ "model": "qwen4-35b-a3b-bf16",
+ "system_fingerprint": "radiance-1.10.0",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": "**205**",
+    "reasoning_content": "From 09:40 to 13:05.\n\n09:40 to 13:40 would be 4 hours. Let's compute: 09:40 to 13:05.\n\nFrom 09:40 to 13:05: hours 13-9 = 4 hours, minutes 05-40 = -35. So 4 hours - 35 minutes = 3 hours 25 minutes = 205 minutes.\n\nCheck: 09:40 + 3h = 12:40, +25 min = 13:05. Yes, 205."
+   },
+   "logprobs": null,
+   "finish_reason": "stop"
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 58,
+  "completion_tokens": 162,
+  "total_tokens": 220,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 156
+  }
+ },
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 58,
+  "prompt_ms": 316.157154,
+  "prompt_per_token_ms": 5.450985413793103,
+  "prompt_per_second": 183.45306840660643,
+  "predicted_n": 162,
+  "predicted_ms": 1467.765005,
+  "predicted_per_token_ms": 9.116552826086956,
+  "predicted_per_second": 109.69058360946546,
+  "ttft_ms": 403.43255999999997,
+  "total_ms": 1871.197565,
+  "draft_n": 183,
+  "draft_n_accepted": 100
+ }
+}

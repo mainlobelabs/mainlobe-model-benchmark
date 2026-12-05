@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# agentic run outputs (work dirs, transcripts)
+suites/agentic/runs/
+out/

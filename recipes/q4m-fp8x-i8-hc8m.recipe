@@ -1,0 +1,35 @@
+# q4m-fp8x-i8-hc8m.recipe -- Qwen4-35B-A3B (model_type qwen4_moe, served by the qwen4exp plugin),
+# FIRST-TEST container: needs no calibration, close to lossless.
+#
+# Derived from data/recipes/qwen4exp-w4nl64-i8-hc8m.recipe (3.8 FN's served recipe) with:
+#   * routed experts block fp8 (E4M3 codes, a bf16 scale per 128x128 block) instead of GPTQ w4nl64.
+#     The experts are 40 x 256 x 3 x 2048 x 512 = 32.2B params = ~32 GB at E4M3, about 16 GB a
+#     card at tp2, so the whole model sits in VRAM (3.8 FN streams experts from the host pool).
+#   * no protected-expert list (3.8 FN's list was measured on that model and does not transfer).
+#   * *_hc_up group 64: a quarter row of the low-rank width (256 here, 320 on 3.8 FN -> 80).
+#   * the n-gram fixed scale measured on THIS checkpoint (scripts/tensor_stats.py), not 3.8 FN's.
+#
+#   rad-convert <hf-bf16 dir> --recipe q4m-fp8x-i8-hc8m.recipe -o q4m-fp8x.rad
+#
+# Everything not named here is served as the checkpoint holds it (norm gains, A_log, dt_bias,
+# conv1d, in_proj_a/b, router, shared_expert_gate, QSA indexer projection, embedding, PLE
+# projections, inject weights). The first rule that matches a weight decides it.
+blk.*.ffn_*_exps.*.weight            rtn  codes=fp8_e4m3 block=128x128 scale=bf16
+*_hc_down.weight                     rtn  codes=fp8_e4m3 group=128 scale=f32
+*_hc_up.weight                       rtn  codes=fp8_e4m3 group=64 scale=f32
+mtp.fc_hidden.weight                 rtn  codes=fp8_e4m3 group=128 scale=f32
+mtp.fc_embedding.weight              rtn  codes=fp8_e4m3 group=128 scale=f32
+blk.*.attn_qg.weight                 rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.attn_k.weight                  rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.attn_v.weight                  rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.attn_output.weight             rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ssm_inz.weight                 rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ssm_out.weight                 rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ffn_gate_up_shexp.weight       rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ffn_down_shexp.weight          rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+output.weight                        rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+# The n-gram table: E4M3 at one fixed scale, @NGRAM_SCALE@ filled by scripts/convert.sh (default 2^-7 =
+# 0.0078125, measured on this checkpoint: absmax 2.297, rms 0.246, rel_l2 0.0264, nothing clipped; 3.8 FN's
+# 1.993e-4 would clip 71.7% of it). See notes/ngram-dist.txt.
+blk.*.ple_ngram.weight               rtn  codes=fp8_e4m3 block=*x* scale=bf16 rule=fixed scale_value=@NGRAM_SCALE@
+mtp.draft_head.weight                rtn  codes=u2 zero=u8 group=128 scale=f16

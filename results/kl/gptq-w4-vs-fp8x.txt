@@ -1,0 +1,16 @@
+note: 1 documents' token counts differ from index.jsonl by >2 (tokenizer drift?)
+a: mean KL 0.03477 [0.03087, 0.03882]  median 0.00412  p99 0.4410  p99.9 1.5574  top-1 94.02%
+   agentic       0.02342 [0.02000, 0.02757]  top-1 95.89%  (105 docs, 20446 pos)
+   chat          0.01894 [0.01460, 0.02377]  top-1 96.22%  (45 docs, 26618 pos)
+   code          0.01070 [0.00861, 0.01322]  top-1 98.23%  (56 docs, 11665 pos)
+   long          0.08647 [0.08018, 0.09285]  top-1 87.24%  (30 docs, 15419 pos)
+   multilingual  0.05242 [0.04291, 0.06229]  top-1 91.43%  (30 docs, 9155 pos)
+   refusal       0.03335 [0.02914, 0.03766]  top-1 92.99%  (30 docs, 17096 pos)
+b: mean KL 0.05238 [0.04639, 0.05849]  median 0.00640  p99 0.6555  p99.9 2.1916  top-1 92.65%
+   agentic       0.03085 [0.02594, 0.03690]  top-1 95.30%  (105 docs, 20446 pos)
+   chat          0.03025 [0.02308, 0.03797]  top-1 94.95%  (45 docs, 26618 pos)
+   code          0.01385 [0.01091, 0.01734]  top-1 98.00%  (56 docs, 11665 pos)
+   long          0.12698 [0.11743, 0.13696]  top-1 84.80%  (30 docs, 15419 pos)
+   multilingual  0.08862 [0.07249, 0.10593]  top-1 88.78%  (30 docs, 9155 pos)
+   refusal       0.05217 [0.04631, 0.05851]  top-1 91.41%  (30 docs, 17096 pos)
+B - A: +0.01760 [+0.01530, +0.01999]  (significant)

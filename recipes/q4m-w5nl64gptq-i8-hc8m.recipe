@@ -1,0 +1,43 @@
+# q4m-w5nl64gptq-i8-hc8m.recipe -- Qwen4-35B-A3B, five-bit experts (2026-12-05): q4m-w4nl64gptq-i8-hc8m.recipe with every
+# routed expert projection GPTQ'd into libquant's 32-level w5nl codebook (libr4d w5nl64a8h: u5 codes, E4M3 scale per
+# (row, 64 of K) under 2^-13, fwht128) -- the form 3.8 FN's qwen4exp-w5dn64 recipe used for its down projections.
+# Why: the night session's KL split puts most of fp8x's error outside the experts; w5 should close most of the
+# w4gptq -> fp8x gap at near-4-bit speed (+1 bit a weight). CALIB = grams/q4m-w4rtn. Everything else unchanged.
+#
+# q4m-w4nl64gptq-i8-hc8m.recipe -- Qwen4-35B-A3B, the calibrated 4-bit container: 3.8 FN's served expert rule exactly
+# (GPTQ into the w4nl codebook, E4M3 scale a (row, 64 of K) under 2^-13, fwht128, scale search, 3 coordinate-descent
+# sweeps) against this model's own Grams, recorded on q4m-w4rtn (as 3.8 FN's R0 used Grams recorded on RTN-np).
+# CALIB names the Gram directory. The MTP layer (blk.40) has no Grams (not declared at spec 0): rounded to nearest,
+# as 3.8 FN's R0. No protected experts. Everything else as q4m-w4nl64rtn-i8-hc8m.recipe (below its header).
+#
+# q4m-w4nl64rtn-i8-hc8m.recipe -- Qwen4-35B-A3B, SPEED container without calibration: 3.8 FN's
+# served formats exactly (w4nl64 codebook experts, int8 trunk and lm_head, E4M3 mixing / MTP fc,
+# fixed-scale E4M3 n-gram table), but the experts rounded to nearest (as pipeline/recipes/
+# rtn-np.recipe did for 3.8 FN's recording container) because no Grams exist for this model yet.
+#
+# Expect it to lose quality against q4m-fp8x: on 3.8 FN, RTN w4nl64 was the recording container
+# and GPTQ on its own Grams (R0) was what passed the gates. The GPTQ version of this recipe is the
+# same file with the expert rule's `rtn` -> `gptq` and `rule=search cd=3 calib=$CALIB` once Grams
+# are recorded on this model.
+#
+# Same per-model changes as q4m-fp8x-i8-hc8m.recipe: no protected experts, *_hc_up group 64,
+# n-gram scale measured on this checkpoint.
+blk.*.ffn_*_exps.*.weight            gptq table=w5nl group=64 scale=fp8_e4m3 scale2=f32 block2=*x* scale2_value=0.0001220703125 transform=fwht128 rule=search cd=3 calib=$CALIB
+*_hc_down.weight                     rtn  codes=fp8_e4m3 group=128 scale=f32
+*_hc_up.weight                       rtn  codes=fp8_e4m3 group=64 scale=f32
+mtp.fc_hidden.weight                 rtn  codes=fp8_e4m3 group=128 scale=f32
+mtp.fc_embedding.weight              rtn  codes=fp8_e4m3 group=128 scale=f32
+blk.*.attn_qg.weight                 rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.attn_k.weight                  rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.attn_v.weight                  rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.attn_output.weight             rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ssm_inz.weight                 rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ssm_out.weight                 rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ffn_gate_up_shexp.weight       rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ffn_down_shexp.weight          rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+output.weight                        rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+# The n-gram table: E4M3 at one fixed scale, @NGRAM_SCALE@ filled by scripts/convert.sh (default 2^-7 =
+# 0.0078125, measured on this checkpoint: absmax 2.297, rms 0.246, rel_l2 0.0264, nothing clipped; 3.8 FN's
+# 1.993e-4 would clip 71.7% of it). See notes/ngram-dist.txt.
+blk.*.ple_ngram.weight               rtn  codes=fp8_e4m3 block=*x* scale=bf16 rule=fixed scale_value=@NGRAM_SCALE@
+mtp.draft_head.weight                rtn  codes=u2 zero=u8 group=128 scale=f16

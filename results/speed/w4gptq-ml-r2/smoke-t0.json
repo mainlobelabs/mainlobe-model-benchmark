@@ -1,0 +1,90 @@
+{
+ "a": {
+  "id": "chatcmpl-7ab54b6b7926dbaddababc45",
+  "object": "chat.completion",
+  "created": 1796411969,
+  "model": "q4m-w4gptq-ml-r2",
+  "system_fingerprint": "radiance-1.10.0",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 33,
+   "completion_tokens": 35,
+   "total_tokens": 68,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 33,
+   "prompt_ms": 20.844746,
+   "prompt_per_token_ms": 0.6316589696969697,
+   "prompt_per_second": 1583.132747216013,
+   "predicted_n": 35,
+   "predicted_ms": 105.05567699999999,
+   "predicted_per_token_ms": 3.089872852941176,
+   "predicted_per_second": 323.63791249472416,
+   "ttft_ms": 28.82441,
+   "total_ms": 133.880087,
+   "draft_n": 30,
+   "draft_n_accepted": 24
+  }
+ },
+ "b": {
+  "id": "chatcmpl-aa396a272186eaedadc59c9d",
+  "object": "chat.completion",
+  "created": 1796411969,
+  "model": "q4m-w4gptq-ml-r2",
+  "system_fingerprint": "radiance-1.10.0",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 33,
+   "completion_tokens": 35,
+   "total_tokens": 68,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 33,
+   "prompt_ms": 20.899148999999998,
+   "prompt_per_token_ms": 0.6333075454545454,
+   "prompt_per_second": 1579.0116621494972,
+   "predicted_n": 35,
+   "predicted_ms": 104.87030899999999,
+   "predicted_per_token_ms": 3.084420852941176,
+   "predicted_per_second": 324.20997252902157,
+   "ttft_ms": 29.169373999999998,
+   "total_ms": 134.039683,
+   "draft_n": 30,
+   "draft_n_accepted": 24
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "chatcmpl-fa4f6c107a1d333dc59d0d9f",
+ "object": "chat.completion",
+ "created": 1796411885,
+ "model": "q4m-abl-w4gptq-ml",
+ "system_fingerprint": "radiance-1.10.0",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Simple call.",
+    "tool_calls": [
+     {
+      "id": "call_f84e9166718c5c7897acd37f",
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "arguments": "{\"city\":\"Melbourne\",\"unit\":\"celsius\"}"
+      }
+     }
+    ]
+   },
+   "logprobs": null,
+   "finish_reason": "tool_calls"
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 205,
+  "completion_tokens": 44,
+  "total_tokens": 249,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4
+  }
+ },
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 205,
+  "prompt_ms": 38.735135,
+  "prompt_per_token_ms": 0.1889518780487805,
+  "prompt_per_second": 5292.352795465925,
+  "predicted_n": 44,
+  "predicted_ms": 167.815106,
+  "predicted_per_token_ms": 3.90267688372093,
+  "predicted_per_second": 256.2343821419748,
+  "ttft_ms": 170.416437,
+  "total_ms": 338.231543,
+  "draft_n": 48,
+  "draft_n_accepted": 27
+ }
+}

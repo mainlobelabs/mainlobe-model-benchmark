@@ -1,0 +1,1 @@
+{"label": "w4gptq-ml-code-u8", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 19.55, "total_tps": 419.0, "per_req_tps": 53.0, "steps": 436, "ms_step": 44.61, "tok_step_user": 2.349, "pos_accept": {"0": 0.878, "1": 0.513, "2": 0.274}}

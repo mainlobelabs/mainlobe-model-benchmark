@@ -1,0 +1,44 @@
+{
+ "id": "chatcmpl-ffd4eb060e8c259b6c035898",
+ "object": "chat.completion",
+ "created": 1796411969,
+ "model": "q4m-w4gptq-ml-r2",
+ "system_fingerprint": "radiance-1.10.0",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": "MAGENTA-7741"
+   },
+   "logprobs": null,
+   "finish_reason": "stop"
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 17538,
+  "completion_tokens": 9,
+  "total_tokens": 17547,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 17538,
+  "prompt_ms": 1551.598653,
+  "prompt_per_token_ms": 0.08847067242559015,
+  "prompt_per_second": 11303.180733039731,
+  "predicted_n": 9,
+  "predicted_ms": 43.136264999999995,
+  "predicted_per_token_ms": 5.392033124999999,
+  "predicted_per_second": 185.45880131253833,
+  "ttft_ms": 1559.8333269999998,
+  "total_ms": 1602.969592,
+  "draft_n": 12,
+  "draft_n_accepted": 4
+ }
+}
