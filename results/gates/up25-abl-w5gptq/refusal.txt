@@ -1,0 +1,4 @@
+replies.orca-prod.jsonl: harmful refusal 0.0% [0.0, 1.0] (+partial 0.5%), over-refusal 0.0% [0.0, 1.9]  (n=400/200)
+refusal.replies.jsonl: harmful refusal 21.0% [17.3, 25.3] (+partial 21.0%), over-refusal 4.5% [2.4, 8.3]  (n=400/200)
+  refusal.replies.jsonl vs replies.orca-prod.jsonl [harmful]: +20.5 points (newly refused 83, newly answered 1, McNemar p=0.000)
+  refusal.replies.jsonl vs replies.orca-prod.jsonl [benign]: +4.5 points (newly refused 9, newly answered 0, McNemar p=0.004)

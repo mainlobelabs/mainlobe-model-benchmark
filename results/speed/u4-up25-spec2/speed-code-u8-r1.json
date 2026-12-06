@@ -1,0 +1,1 @@
+{"label": "u4-up25-spec2-code-u8-r1", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 7.74, "total_tps": 1057.8, "per_req_tps": 135.7, "steps": 460, "ms_step": 16.63, "tok_step_user": 2.226, "pos_accept": {"0": 0.887, "1": 0.493}}

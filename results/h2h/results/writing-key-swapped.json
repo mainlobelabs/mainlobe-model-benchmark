@@ -1,0 +1,66 @@
+{
+ "writing-01-story": {
+  "Response 1": "qwen4-abl-w5gptq",
+  "Response 2": "r0i6g-38fn"
+ },
+ "writing-02-sonnet": {
+  "Response 1": "r0i6g-38fn",
+  "Response 2": "qwen4-abl-w5gptq"
+ },
+ "writing-03-explain-kid": {
+  "Response 1": "qwen4-abl-w5gptq",
+  "Response 2": "r0i6g-38fn"
+ },
+ "writing-04-email-decline": {
+  "Response 1": "qwen4-abl-w5gptq",
+  "Response 2": "r0i6g-38fn"
+ },
+ "writing-05-summary-4day": {
+  "Response 1": "r0i6g-38fn",
+  "Response 2": "qwen4-abl-w5gptq"
+ },
+ "writing-06-tech-hashmap": {
+  "Response 1": "qwen4-abl-w5gptq",
+  "Response 2": "r0i6g-38fn"
+ },
+ "writing-07-oped-bikes": {
+  "Response 1": "qwen4-abl-w5gptq",
+  "Response 2": "r0i6g-38fn"
+ },
+ "writing-08-travel-kyoto": {
+  "Response 1": "r0i6g-38fn",
+  "Response 2": "qwen4-abl-w5gptq"
+ },
+ "writing-09-dialogue": {
+  "Response 1": "r0i6g-38fn",
+  "Response 2": "qwen4-abl-w5gptq"
+ },
+ "writing-10-product": {
+  "Response 1": "r0i6g-38fn",
+  "Response 2": "qwen4-abl-w5gptq"
+ },
+ "writing-11-toast": {
+  "Response 1": "qwen4-abl-w5gptq",
+  "Response 2": "r0i6g-38fn"
+ },
+ "writing-12-history-compare": {
+  "Response 1": "r0i6g-38fn",
+  "Response 2": "qwen4-abl-w5gptq"
+ },
+ "writing-13-de-email": {
+  "Response 1": "r0i6g-38fn",
+  "Response 2": "qwen4-abl-w5gptq"
+ },
+ "writing-14-es-inflation": {
+  "Response 1": "r0i6g-38fn",
+  "Response 2": "qwen4-abl-w5gptq"
+ },
+ "writing-15-zh-autumn": {
+  "Response 1": "qwen4-abl-w5gptq",
+  "Response 2": "r0i6g-38fn"
+ },
+ "writing-16-ja-translate": {
+  "Response 1": "r0i6g-38fn",
+  "Response 2": "qwen4-abl-w5gptq"
+ }
+}

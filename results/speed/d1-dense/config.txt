@@ -1,0 +1,3 @@
+image radiance-mainlobe:q4m2
+env RADIANCE_ML_HIST_MASK=1 RADIANCE_DRAFT_SELECT=1 RADIANCE_VERIFY_FAST=1 RADIANCE_TUNE=sample_topk:sel=1 RADIANCE_MOE_FUSED=1 RADIANCE_HC_AUTO=1 RADIANCE_HC_LATE_NORM=1 RADIANCE_AR_ONEREAD=1 RADIANCE_MOE_PROT=1 RADIANCE_MOE_PERSIST=2 RADIANCE_ML_DRAFT_DENSE=1
+flags --tp 2 --tp-wire wht6 --max-num-seqs 8 --max-model-len 262144 --placement expert_tiered --host-pool-mib 8192 --gpu-headroom-mib 96 --vision-tower-placement ram --kv-cache-dtype fp8 --prefix-cache-mib 24576 --num-speculative-tokens 3 --max-num-batched-tokens 6144 --prefill-span 2 --ngram-placement ram --temp 1.0 --top-p 0.95 --top-k 20 --reasoning-effort-map medium=high,off=none --thinking-token-budget 32768 --p2p off --prefill-interleave 2 --draft-sampling sampled

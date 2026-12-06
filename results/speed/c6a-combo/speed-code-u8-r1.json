@@ -1,0 +1,1 @@
+{"label": "c6a-combo-code-u8-r1", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 7.68, "total_tps": 1066.1, "per_req_tps": 134.6, "steps": 428, "ms_step": 17.73, "tok_step_user": 2.393, "pos_accept": {"0": 0.912, "1": 0.52, "2": 0.297}}

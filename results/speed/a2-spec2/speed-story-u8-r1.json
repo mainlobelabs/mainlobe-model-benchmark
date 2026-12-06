@@ -1,0 +1,1 @@
+{"label": "a2-spec2-story-u8-r1", "users": 8, "temp": 1.0, "kind": "story", "tokens": 8192, "wall_s": 9.57, "total_tps": 855.9, "per_req_tps": 109.8, "steps": 592, "ms_step": 16.01, "tok_step_user": 1.73, "pos_accept": {"0": 0.606, "1": 0.301}}

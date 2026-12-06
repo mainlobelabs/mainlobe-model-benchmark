@@ -1,0 +1,1 @@
+{"label": "up25-abl-w5gptq-story-u8-r1", "users": 8, "temp": 1.0, "kind": "story", "tokens": 8192, "wall_s": 10.08, "total_tps": 812.4, "per_req_tps": 103.3, "steps": 587, "ms_step": 17.03, "tok_step_user": 1.744, "pos_accept": {"0": 0.605, "1": 0.302}}

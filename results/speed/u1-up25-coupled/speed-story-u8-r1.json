@@ -1,0 +1,1 @@
+{"label": "u1-up25-coupled-story-u8-r1", "users": 8, "temp": 1.0, "kind": "story", "tokens": 8192, "wall_s": 10.01, "total_tps": 818.2, "per_req_tps": 104.6, "steps": 580, "ms_step": 17.11, "tok_step_user": 1.766, "pos_accept": {"0": 0.608, "1": 0.303, "2": 0.158}}

@@ -1,0 +1,1 @@
+{"label": "c6a-combo-story-u4-r2", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 7.27, "total_tps": 563.1, "per_req_tps": 141.7, "steps": 634, "ms_step": 11.36, "tok_step_user": 1.615, "pos_accept": {"0": 0.595, "1": 0.309}}

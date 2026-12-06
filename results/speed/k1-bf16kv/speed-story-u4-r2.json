@@ -1,0 +1,1 @@
+{"label": "k1-bf16kv-story-u4-r2", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 8.4, "total_tps": 487.5, "per_req_tps": 123.6, "steps": 569, "ms_step": 14.63, "tok_step_user": 1.8, "pos_accept": {"0": 0.623, "1": 0.29, "2": 0.144}}

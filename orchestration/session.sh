@@ -12,6 +12,9 @@
 #   kl LABEL RAD WIRE KV [POOL_MIB] [disk]     KL mode vs kld/q4m-bf16 -> gates/kl/LABEL.json (+ .boot.json)
 #   calib-record RAD OUTDIR [TARGET_TOKENS]    the expert Gram tap on RAD over $ML_DATA/calib/requests.jsonl
 #   gates LABEL RAD                             quality needles ruler refusal agentic speed -> gates/LABEL/
+#   gatesy LABEL IMAGE YAML                     gates on a radiance >= 2.0 YAML (model q4m-LABEL on the test port)
+#   kly LABEL IMAGE YAML                        kl on a radiance >= 2.0 YAML (kld-ref kld/q4m-bf16, kld-out gates/kl/LABEL.json)
+#   launcher LABEL SCRIPT [ENV=VAL ...]         a candidate production launcher on the test port + post-deploy-check
 #   smoke-speed LABEL RAD [ml]                  smoke.py + story/code x 1/4/8 at T 1 -> notes/session/LABEL/
 #   speedx LABEL IMAGE BASE RAD ENVS REPS [FLAGS]  speed arm: BASE prod (SERVE + ML_ENV, FLAGS override) or bare,
 #                                               IMAGE '-' = $IMG, ENVS '-' or VAR=VAL+VAR=VAL; story/code x 1/4/8 x REPS
@@ -137,12 +140,16 @@ step_calib_record() {  # RAD OUTDIR [TARGET]
 }
 
 # ------------------------------------------------------------------------------------------------ serve-based
-G=; GO=; GRAD=; serve_up=0; SERVED=
+G=; GO=; GRAD=; serve_up=0; SERVED=; GYAML=; GIMG=
 serve() {  # [ml]
   [ $serve_up = 1 ] && return 0
   local envs=(); [ "${1:-}" = ml ] && envs=("${ML_ENV[@]}")
+  if [ -n "$GYAML" ]; then  # radiance >= 2.0 (upstream v2.5.0): the YAML carries model, name, port and flags
+    gpu_start "$GIMG" -- --config "$GYAML" || { log "$G: docker run failed"; return 1; }
+  else
   gpu_start "$IMG" "${envs[@]}" -- --model "$GRAD" --served-model-name "$SERVED" --host 127.0.0.1 --port "$GPORT" "${SERVE[@]}" \
     || { log "$G: docker run failed"; return 1; }
+  fi
   bg wait_health 1200 || { stop_gpu "$GO/server.log"; log "$G: the server did not come up"; return 1; }
   $PY "$T0LOAD" "$GURL" "$SERVED" 1 1.0 story 128 warmup >/dev/null 2>&1
   serve_up=1
@@ -204,6 +211,37 @@ step_gates() {  # LABEL RAD
   local s; for s in quality needles ruler refusal agentic speed; do log "== gates $G $s"; "g_$s" || log "gates $G $s FAILED"; done
   [ $serve_up = 1 ] && stop_gpu "$GO/server.log"; serve_up=0
 }
+# The YAML forms (radiance >= 2.0 takes only --config). yaml_key FILE KEY -> the first `KEY: value` in FILE.
+yaml_key() { sed -n "s/^[[:space:]]*$2:[[:space:]]*//p" "$1" | head -1; }
+step_gatesy() {  # LABEL IMAGE YAML -- step_gates on a YAML server; its model must be named q4m-LABEL on $GPORT
+  G=$1; GIMG=$2; GYAML=$3; GO=$OUT/$G; SERVED="q4m-$G"; mkdir -p "$GO"; serve_up=0
+  [ -s "$GYAML" ] || { log "gatesy $G: no $GYAML"; GYAML=; return 1; }
+  GRAD=$(yaml_key "$GYAML" model)
+  [ -s "$GRAD" ] || { log "gatesy $G: no $GRAD"; GYAML=; return 1; }
+  grep -qE "^[[:space:]]+$SERVED:[[:space:]]*\$" "$GYAML" && [ "$(yaml_key "$GYAML" port)" = "$GPORT" ] \
+    || { log "gatesy $G: $GYAML must name its model $SERVED and listen on $GPORT"; GYAML=; return 1; }
+  cp "$GYAML" "$GO/config.yaml"
+  log "gatesy $G: $GIMG $GYAML ($GRAD)"
+  local s; for s in quality needles ruler refusal agentic speed; do log "== gatesy $G $s"; "g_$s" || log "gatesy $G $s FAILED"; done
+  [ $serve_up = 1 ] && stop_gpu "$GO/server.log"; serve_up=0; GYAML=
+}
+step_kly() {  # LABEL IMAGE YAML -- step_kl on a YAML whose kld-out is $KLOUT/LABEL.json and kld-ref is $KLREF
+  local label=$1 img=$2 yaml=$3; local out=$KLOUT/$label.json lf=$KLOUT/kl-$label.server.log rad
+  [ -s "$out" ] && { log "kly $label: exists ($(kl_line "$out"))"; return 0; }
+  [ -s "$yaml" ] || { log "kly $label: no $yaml"; return 1; }
+  rad=$(yaml_key "$yaml" model); [ -s "$rad" ] || { log "kly $label: no $rad"; return 1; }
+  [ "$(yaml_key "$yaml" kld-out)" = "$out" ] && [ "$(yaml_key "$yaml" kld-ref)" = "$KLREF" ] \
+    || { log "kly $label: $yaml must say kld-out: $out and kld-ref: $KLREF"; return 1; }
+  local t0; t0=$(date +%s)
+  cp "$yaml" "$KLOUT/kl-$label.yaml"
+  gpu_start "$img" -- --config "$yaml" || { log "kly $label: docker run failed"; return 1; }
+  log "kly $label: $img $(basename "$rad") ($yaml)"
+  local st; st=$(bg docker wait "$GNAME"); docker logs "$GNAME" > "$lf" 2>&1; docker rm -f "$GNAME" >/dev/null 2>&1
+  log "kly $label: exit $st after $(( ($(date +%s) - t0) / 60 )) min"
+  [ "$st" = 0 ] && [ -s "$out" ] || { tail -5 "$lf" | tee -a "$LOG"; return 1; }
+  $PY "$EVAL/kl/bootstrap.py" --ref "$KLREF" --a "$out" --out "$KLOUT/$label.boot.json" > "$KLOUT/$label.boot.txt" 2>&1
+  log "kly $label: $(kl_line "$out")"
+}
 step_smoke_speed() {  # LABEL RAD [ml]
   G=$1; GRAD=$2; GO=$SESS/$1; SERVED="q4m-$1"; mkdir -p "$GO"; serve_up=0
   [ -s "$GRAD" ] || { log "smoke-speed $G: no $GRAD"; return 1; }
@@ -215,6 +253,23 @@ step_smoke_speed() {  # LABEL RAD [ml]
     log "$G speed $kind u$u: $(head -c 240 "$GO/speed-$kind-u$u.json")"
   done; done
   stop_gpu "$GO/server.log"; serve_up=0
+}
+step_launcher() {  # LABEL SCRIPT [ENV=VAL ...] -- a candidate production launcher, run as is on the test port
+  # (RADIANCE_NAME/PORT/MAINT point it at q4m-tier2 / :8092 / no maintenance wait; DETACH=1), then
+  # deploy/fork/post-deploy-check.sh against it. The script's own command line is what gets tested.
+  G=$1; local script=$2; shift 2; GO=$SESS/$G; mkdir -p "$GO"
+  [ -r "$script" ] || { log "launcher $G: no $script"; return 1; }
+  local served=qwen3.8-flash-next-uncensored-orca-radiance e
+  for e in "$@"; do case $e in RADIANCE_SERVED=*) served=${e#*=} ;; esac; done
+  env RADIANCE_NAME="$GNAME" RADIANCE_PORT="$GPORT" RADIANCE_MAINT=/nonexistent-q4m-launcher-test DETACH=1 "$@" \
+    DRYRUN=1 bash "$script" > "$GO/command.txt" 2>&1 || { log "launcher $G: dry run failed: $(tail -2 "$GO/command.txt")"; return 1; }
+  if ! env RADIANCE_NAME="$GNAME" RADIANCE_PORT="$GPORT" RADIANCE_MAINT=/nonexistent-q4m-launcher-test DETACH=1 "$@" \
+      bash "$script" > "$GO/launcher.out" 2>&1; then
+    log "launcher $G: start failed: $(tail -3 "$GO/launcher.out")"; stop_gpu "$GO/server.log"; return 1
+  fi
+  wait_health 900 || { stop_gpu "$GO/server.log"; return 1; }
+  bash "$Q/deploy/fork/post-deploy-check.sh" "$GURL" "$served" "$GNAME" "$GO/check" 2>&1 | tee -a "$LOG"
+  stop_gpu "$GO/server.log"
 }
 step_wait_file() { local f=$1 to=${2:-14400} t0; t0=$(date +%s); log "wait-file $f (max $to s)"
   until [ -s "$f" ]; do [ $(( $(date +%s) - t0 )) -gt "$to" ] && { log "wait-file: timed out"; return 1; }; sleep 30; done; log "wait-file: $f present"; }
@@ -256,14 +311,20 @@ EOF
 step_speedx() {  # LABEL IMAGE BASE RAD ENVS REPEATS [FLAGS...]  -- story/code x 1/4/8 users at T 1, REPEATS times
   local label=$1 img=$2 base=$3 rad=$4 envs=$5 reps=$6; shift 6
   [ "$img" = - ] && img=$IMG
-  local go=$SESS/$label served="q4m-$1"; mkdir -p "$go"
+  local go=$SESS/$label served="q4m-$label"; mkdir -p "$go"
   [ -s "$rad" ] || { log "speedx $label: no $rad"; return 1; }
   arm_env "$base" "$envs"
   if [ "$base" = prod ]; then merge_flags SERVE "$@"; else MERGED=("$@"); fi
   log "speedx $label: $img $base $(basename "$rad") env [$envs] flags [$*] x$reps"
   printf '%s\n' "image $img" "env ${ARMENV[*]}" "flags ${MERGED[*]}" > "$go/config.txt"
+  if [ "$base" = yaml ]; then  # radiance >= 2.0 (upstream v2.5.0) reads a YAML file only; FLAGS = that file, its model
+    [ -s "${1:-}" ] || { log "speedx $label: no YAML ${1:-}"; return 1; }  # named q4m-LABEL on port $GPORT
+    cp "$1" "$go/config.yaml"
+    gpu_start "$img" "${ARMENV[@]}" -- --config "$1" || { log "speedx $label: docker run failed"; return 1; }
+  else
   gpu_start "$img" "${ARMENV[@]}" -- --model "$rad" --served-model-name "$served" --host 127.0.0.1 --port "$GPORT" \
     "${MERGED[@]}" || { log "speedx $label: docker run failed"; return 1; }
+  fi
   bg wait_health 1200 || { stop_gpu "$go/server.log"; log "speedx $label: the server did not come up"; return 1; }
   docker logs "$GNAME" 2>&1 | grep -iE "speculation|sampled drafts|xprefetch|expert prefetch|embedding|coupl|verify|draft.depth" | head -12 | cut -c1-220 > "$go/startup-lines.txt"
   $PY "$T0LOAD" "$GURL" "$served" 1 1.0 story 128 warmup >/dev/null 2>&1
@@ -278,7 +339,7 @@ step_speedx() {  # LABEL IMAGE BASE RAD ENVS REPEATS [FLAGS...]  -- story/code x
 step_timeline() {  # LABEL IMAGE RAD ENVS [FLAGS...]  -- the kernel timeline (32 steps after 400) over a 1-user story run
   local label=$1 img=$2 rad=$3 envs=$4; shift 4
   [ "$img" = - ] && img=$IMG
-  local go=$SESS/$label served="q4m-$1"; mkdir -p "$go/tl"
+  local go=$SESS/$label served="q4m-$label"; mkdir -p "$go/tl"
   [ -s "$rad" ] || { log "timeline $label: no $rad"; return 1; }
   arm_env prod "$envs"; ARMENV+=("RADIANCE_TIMELINE=32,400" "RADIANCE_TIMELINE_DIR=$go/tl")
   merge_flags SERVE "$@"
@@ -352,10 +413,13 @@ run() {
       kl) step_kl "${A[@]:1}" || log "step failed: $line" ;;
       calib-record) step_calib_record "${A[@]:1}" || log "step failed: $line" ;;
       gates) step_gates "${A[@]:1}" || log "step failed: $line" ;;
+      gatesy) step_gatesy "${A[@]:1}" || log "step failed: $line" ;;
+      kly) step_kly "${A[@]:1}" || log "step failed: $line" ;;
       smoke-speed) step_smoke_speed "${A[@]:1}" || log "step failed: $line" ;;
       speedx) step_speedx "${A[@]:1}" || log "step failed: $line" ;;
       timeline) step_timeline "${A[@]:1}" || log "step failed: $line" ;;
       selftest) step_selftest "${A[@]:1}" || log "step failed: $line" ;;
+      launcher) step_launcher "${A[@]:1}" || log "step failed: $line" ;;
       wait-file) step_wait_file "${A[@]:1}" || log "step failed: $line" ;;
       drop) step_drop "${A[@]:1}" || log "step failed: $line" ;;
       sleep) sleep "${A[1]}" ;;

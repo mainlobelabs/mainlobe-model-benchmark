@@ -1,0 +1,1 @@
+{"label": "u1-up25-coupled-code-u8-r1", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 8.0, "total_tps": 1023.6, "per_req_tps": 130.9, "steps": 425, "ms_step": 18.6, "tok_step_user": 2.409, "pos_accept": {"0": 0.901, "1": 0.513, "2": 0.259}}

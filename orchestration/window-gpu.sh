@@ -26,4 +26,7 @@ spid=$!
 log "session.sh started (pid $spid), queue $(wc -l < "$Q/logs/session.queue") lines"
 while kill -0 "$spid" 2>/dev/null && [ "$(lifted)" -le "$n0" ]; do sleep 15; done
 if grep -qF "$NAME" "$TOKEN" 2>/dev/null; then rm -f "$TOKEN"; log "token released ($( [ "$(lifted)" -gt "$n0" ] && echo 'hold lifted' || echo 'session ended'))"; fi
+# session.sh's own `rmdir` fails while the token is still inside; the launcher waits while the folder EXISTS (even empty),
+# so remove it here if nothing else is left in it (2026-12-05: production sat waiting 14:39-14:40 for want of this).
+rmdir "$D" 2>/dev/null && log "maintenance folder removed (production may start)"
 wait "$spid"; log "session.sh exited rc $?"

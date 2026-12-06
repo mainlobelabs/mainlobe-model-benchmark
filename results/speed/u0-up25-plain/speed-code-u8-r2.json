@@ -1,0 +1,1 @@
+{"label": "u0-up25-plain-code-u8-r2", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 7.88, "total_tps": 1039.2, "per_req_tps": 132.7, "steps": 422, "ms_step": 18.45, "tok_step_user": 2.427, "pos_accept": {"0": 0.883, "1": 0.551, "2": 0.283}}

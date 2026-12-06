@@ -1,0 +1,1 @@
+{"label": "t1-sampled-story", "users": 1, "temp": 1.0, "kind": "story", "tokens": 1024, "wall_s": 6.12, "total_tps": 167.3, "per_req_tps": 167.3, "steps": 561, "ms_step": 10.4, "tok_step_user": 1.825, "pos_accept": {"0": 0.605, "1": 0.309, "2": 0.162}}

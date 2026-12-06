@@ -1,0 +1,12 @@
+I[0] sampler: RADIANCE_VERIFY_FAST -- no temperature launch on a step whose rows are all at temperature 0 or 1 (MAINLOBE)
+I speculation: 'mtp' drafts 2 token(s) a step in 2 serial pass(es); prompt lookup fills in for any sequence it declines
+I speculation: sampled drafts -- q over 64 rescored candidates a draft row, at most 16 kept (--draft-support 64, margin 4); verify by min(1, p/q) and the residual. Greedy requests keep greedy drafts and exact match
+I[0] sampler: RADIANCE_VERIFY_FAST -- no temperature launch on a step whose rows are all at temperature 0 or 1 (MAINLOBE)
+I[0] sampler: RADIANCE_VERIFY_FAST -- no temperature launch on a step whose rows are all at temperature 0 or 1 (MAINLOBE)
+I[0] sampler: RADIANCE_VERIFY_FAST -- no temperature launch on a step whose rows are all at temperature 0 or 1 (MAINLOBE)
+I placement: token embedding (485.00 MiB a rank) ram (default): pinned in host memory and read over the link in place, so its VRAM goes to the KV cache and the experts
+  expert prefetch      8.00 MiB   the next-layer prefetch's ring of expert units and buffers
+I[0] placement: 'token_embd.weight' (485.00 MiB) in the pinned host pool, read in place (--embedding-placement ram, the default)
+I[1] placement: 'token_embd.weight' (485.00 MiB) in the pinned host pool, read in place (--embedding-placement ram, the default)
+I rank 0: expert prefetch on: 2 copies a routed layer by DMA, ring 20.25 MiB
+I rank 1: expert prefetch on: 2 copies a routed layer by DMA, ring 20.25 MiB

@@ -1,0 +1,3 @@
+image radiance-mainlobe:up25
+env 
+flags $ML_WORK/configs/up25/u2-up25-adaptive.yaml

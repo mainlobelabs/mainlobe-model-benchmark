@@ -1,0 +1,1 @@
+{"label": "a4-noxp-code-u1-r2", "users": 1, "temp": 1.0, "kind": "code", "tokens": 1024, "wall_s": 4.21, "total_tps": 243.1, "per_req_tps": 243.2, "steps": 414, "ms_step": 10.09, "tok_step_user": 2.473, "pos_accept": {"0": 0.908, "1": 0.484, "2": 0.28}}

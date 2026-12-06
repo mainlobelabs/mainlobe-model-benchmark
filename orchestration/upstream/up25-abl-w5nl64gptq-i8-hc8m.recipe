@@ -1,0 +1,55 @@
+# up25-abl-w5nl64gptq-i8-hc8m.recipe -- DRAFT (2026-12-05), not yet converted. The abliterated Qwen4-35B-A3B
+# (hf-abl-openuncensored) for UPSTREAM radiance v2.5.0's rad-convert (image radiance-mainlobe:up25-build), meant to be
+# the same container as the fork's rad/abl-w5gptq (recipe rad/.recipes/abl-q4m-w5nl64gptq-i8-hc8m.recipe): every rule
+# line below is that recipe's, character for character, with the n-gram scale already filled in (0.0078125).
+#
+# Upstream syntax this relies on (tag v2.5.0):
+#   gptq table=w5nl ... cd=3 calib=$CALIB    data/recipes/qwen4exp-w5dn64-i8-hc8m.recipe:45 (upstream ships no w5 recipe
+#                                            for qwen4moe35b; its qwen4moe gptq recipes are w4nl / w6nl:
+#                                            qwen4moe35b-w4nl64-i8-gptq-v2.recipe:23, qwen4moe35b-w6nl64-i8-gptq-v2.recipe:23)
+#   table=w5nl                               libquant/lq_grid.cpp:93-98, lq_quant.h:22
+#   cd= / calib= / rule=                     libquant/lq_registry.cpp:56-77
+#   $CALIB from the environment, unset = refused   core/format/recipe.cpp:40-58
+#
+# CALIB = $ML_WORK/grams/q4m-w4rtn, the fork's Grams, read as they are: same RADGRAM2 header and k*k f32
+# (arch/common/rad_arch.h:171-222 upstream vs the fork's writer), same names gram.r<rank>.<stem>.bin
+# (libquant/lq_hess.cpp:25-27, 271-295), per-expert down Gram when >= 4*K rows (lq_hess.h:50, lq_hess.cpp:363-374),
+# domain 128 = this rule's fwht128, so no rotation (lq_hess.cpp:63-115). As the fork's build, they are the STOCK
+# model's Grams (recorded on q4m-w4rtn), not the abliterated model's.
+#
+# Expected log lines (both are what the fork's build did): "no calibration for 'blk.40.ffn_*_exps.*'" -> the MTP
+# layer has no Grams and is rounded to nearest (counted in the container as radiance.rtn-without-calib,
+# tools/rad_convert.cpp:2089-2107, not an error); "was routed N calibration rows, fewer than 2048" for thin experts.
+#
+# Served: both expert projections as w5nl64a8h (arch/common/rad_block_moe_q.h:580, 671-672) through libr4d's
+# moe_gemm_w4a8 / _mod4 / the decode down kernel (libr4d/r4d_rows.cpp:1609-1612, 4405-4415; r4d_moe.hip:3234, 3265).
+# Five-bit experts have no int8-activation row, so qwen4exp runs the routed arm on E4M3 activations and the int8
+# trunk quantises its own inputs (arch/qwen4exp_fp8/qwen4exp_fp8.cpp:1061-1070): a different activation path from the
+# u4 arm's w4nl64 container (int8 end to end). The trunk must stay UNROTATED (no transform= on the i8 rules) or
+# qwen4exp refuses w5 experts (qwen4exp_fp8.cpp:1074-1081).
+#
+# Never build this with --reuse of a stock-model container (up25-w4rtn): --reuse copies weights whose encoding and
+# options did not change (docs/MOE-W4.md:273-277), and the abliterated trunk differs from the stock one.
+# blk.40 = the MTP layer: our Grams have none for it (calib-record never routes through it), so GPTQ would round it to
+# nearest anyway, and v2.5.0's converter then writes radiance.rtn-without-calib AFTER seal() and refuses to finish
+# (tools/rad_convert.cpp:2107 vs core/format/radfile.cpp:1330). An explicit RTN rule (first match wins) gives the same
+# rounding with no calib miss. 2026-12-05 23:25.
+blk.40.ffn_*_exps.*.weight           rtn  table=w5nl group=64 scale=fp8_e4m3 scale2=f32 block2=*x* scale2_value=0.0001220703125 transform=fwht128 rule=search
+blk.*.ffn_*_exps.*.weight            gptq table=w5nl group=64 scale=fp8_e4m3 scale2=f32 block2=*x* scale2_value=0.0001220703125 transform=fwht128 rule=search cd=3 calib=$CALIB
+*_hc_down.weight                     rtn  codes=fp8_e4m3 group=128 scale=f32
+*_hc_up.weight                       rtn  codes=fp8_e4m3 group=64 scale=f32
+mtp.fc_hidden.weight                 rtn  codes=fp8_e4m3 group=128 scale=f32
+mtp.fc_embedding.weight              rtn  codes=fp8_e4m3 group=128 scale=f32
+blk.*.attn_qg.weight                 rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.attn_k.weight                  rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.attn_v.weight                  rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.attn_output.weight             rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ssm_inz.weight                 rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ssm_out.weight                 rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ffn_gate_up_shexp.weight       rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+blk.*.ffn_down_shexp.weight          rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+output.weight                        rtn  codes=i8 group=128 scale=bf16 clamp=sym rule=search
+# The n-gram table at our measured 2^-7 (notes/ngram-dist.txt), not upstream's 8.72802734375e-3 (Qwen's FP8-release
+# scalar, qwen4moe35b-w4nl64-i8-hc8m-v2.recipe:33): a fixed scale_value is free, so this matches the fork exactly.
+blk.*.ple_ngram.weight               rtn  codes=fp8_e4m3 block=*x* scale=bf16 rule=fixed scale_value=0.0078125
+mtp.draft_head.weight                rtn  codes=u2 zero=u8 group=128 scale=f16

@@ -1,0 +1,1 @@
+{"label": "a3-adaptive-story-u8-r2", "users": 8, "temp": 1.0, "kind": "story", "tokens": 8192, "wall_s": 9.53, "total_tps": 859.7, "per_req_tps": 110.5, "steps": 593, "ms_step": 15.92, "tok_step_user": 1.727, "pos_accept": {"0": 0.62, "1": 0.297}}

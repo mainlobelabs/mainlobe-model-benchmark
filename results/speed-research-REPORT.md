@@ -4,7 +4,172 @@ Read-only research: 5 discovery agents (step budget, MTP acceptance, upstream/fo
 1 assessment agent (line review of the port's gqa8_bs4 attention for a draft-round bug). No GPU was used. Figures
 marked (est.) are estimates. This project's past speed estimates ran 1.5-3x optimistic ($ML_RESULTS/HANDOFF.md §6), so only a test window settles them.
 
-## Recommendation
+## Results: speed window 2026-12-05 14:00-14:39
+
+Production down 14:00-14:03 and 14:05-14:39 (the first start died on a session.sh bug, `served="q4m-$1"` after `shift`).
+w5gptq container unless noted, production's serving line, T=1, 1,024 tokens a user, 2 repeats an arm, cards at 210 W.
+Load average logged per repeat (a test burst from an unrelated job pushed it to 26-67 for some arms; the same-window fork
+controls c6a/c6 matched the low-load a6 within 3 %, so that load barely moved decode speed). Upstream = radiance v2.5.0
+(e96d7d3f) on a 4-bit RTN container from upstream's own converter and recipe; v2.0+ reads a YAML config only
+(configs/up25/*.yaml, made from upstream's own flag translation and checked with `radiance --config F --check`).
+Columns: total tok/s story (s) / code (c) at 1/4/8 users and % vs a1-sampled; 1-user ms/step and tokens/step;
+1-user acceptance per draft position; worst repeat spread; load range.
+
+| arm | s1 | s4 | s8 | c1 | c4 | c8 | ms/st s1 | t/st s1 | t/st c1 | acc s1 | acc c1 | spread | load |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| a0-greedy | 168 (-4.3%) | 493 (+1.1%) | 785 (-0.6%) | 236 (+0.7%) | 628 (+0.6%) | 1017 (+2.3%) | 10.21 | 1.725 | 2.484 | 0.55/0.27/0.14 | 0.87/0.54/0.30 | 6% | 6-6 |
+| a1-sampled | 176 | 488 | 790 | 235 | 625 | 994 | 10.31 | 1.822 | 2.491 | 0.61/0.30/0.15 | 0.89/0.51/0.31 | 3% | 6-9 |
+| d1-dense | 172 (-2.2%) | 481 (-1.3%) | 785 (-0.7%) | 238 (+1.6%) | 625 (+0.0%) | 987 (-0.7%) | 10.35 | 1.787 | 2.541 | 0.59/0.28/0.17 | 0.92/0.52/0.30 | 2% | 6-7 |
+| a2-spec2 | 191 (+8.7%) | 533 (+9.3%) | 863 (+9.3%) | 252 (+7.4%) | 662 (+6.0%) | 1057 (+6.3%) | 9.34 | 1.795 | 2.412 | 0.59/0.34/0.00 | 0.92/0.54/0.00 | 2% | 11-14 |
+| a3-adaptive | 192 (+9.5%) | 530 (+8.7%) | 866 (+9.6%) | 247 (+5.4%) | 670 (+7.3%) | 1044 (+5.0%) | 9.19 | 1.778 | 2.433 | 0.61/0.33/0.00 | 0.91/0.53/0.37 | 5% | 43-44 |
+| a4-noxp | 183 (+4.4%) | 517 (+6.0%) | 794 (+0.5%) | 245 (+4.3%) | 657 (+5.2%) | 993 (-0.1%) | 9.84 | 1.816 | 2.491 | 0.60/0.31/0.16 | 0.91/0.51/0.27 | 2% | 38-63 |
+| a5-embvram | 172 (-2.2%) | 494 (+1.4%) | 793 (+0.4%) | 236 (+0.6%) | 634 (+1.4%) | 996 (+0.2%) | 10.36 | 1.789 | 2.513 | 0.59/0.30/0.11 | 0.90/0.54/0.28 | 4% | 55-61 |
+| k1-bf16kv | 171 (-2.5%) | 489 (+0.3%) | 784 (-0.8%) | 229 (-2.5%) | 617 (-1.3%) | 984 (-1.0%) | 10.37 | 1.787 | 2.444 | 0.60/0.27/0.16 | 0.89/0.48/0.28 | 4% | 58-66 |
+| a6-combo | 205 (+16.5%) | 560 (+14.9%) | 873 (+10.5%) | 259 (+10.4%) | 696 (+11.5%) | 1060 (+6.6%) | 8.70 | 1.790 | 2.349 | 0.60/0.32/0.00 | 0.89/0.50/0.28 | 3% | 16-29 |
+| c6a-combo | 200 (+13.7%) | 556 (+14.0%) | 889 (+12.6%) | 265 (+12.7%) | 695 (+11.3%) | 1056 (+6.2%) | 8.56 | 1.722 | 2.429 | 0.57/0.32/0.00 | 0.93/0.50/0.39 | 4% | 26-35 |
+| c6-combo | 206 (+17.2%) | 561 (+15.1%) | 872 (+10.4%) | 267 (+13.6%) | 678 (+8.6%) | 1064 (+7.1%) | 8.77 | 1.817 | 2.421 | 0.64/0.29/0.17 | 0.92/0.52/0.29 | 3% | 4-5 |
+| w4-sampled | 178 (+1.4%) | 498 (+2.1%) | 772 (-2.2%) | 233 (-0.6%) | 636 (+1.9%) | 985 (-1.0%) | 10.30 | 1.847 | 2.482 | 0.62/0.31/0.15 | 0.90/0.52/0.27 | 6% | 8-8 |
+| u0-up25-plain | 208 (+18.3%) | 524 (+7.5%) | 785 (-0.6%) | 282 (+20.3%) | 684 (+9.5%) | 1032 (+3.8%) | 8.54 | 1.786 | 2.496 | 0.57/0.30/0.21 | 0.88/0.53/0.32 | 5% | 5-8 |
+| u1-up25-coupled | 206 (+17.1%) | 522 (+7.0%) | 802 (+1.5%) | 274 (+16.9%) | 668 (+7.0%) | 1022 (+2.8%) | 8.72 | 1.806 | 2.477 | 0.61/0.28/0.17 | 0.89/0.53/0.25 | 4% | 55-57 |
+| u2-up25-adaptive | 222 (+26.4%) | 538 (+10.3%) | 827 (+4.7%) | 283 (+20.5%) | 688 (+10.2%) | 1031 (+3.7%) | 8.12 | 1.816 | 2.467 | 0.61/0.30/0.15 | 0.90/0.50/0.32 | 6% | 7-12 |
+| u3-up25-block | 202 (+14.7%) | 527 (+8.2%) | 808 (+2.3%) | 283 (+20.4%) | 663 (+6.1%) | 1014 (+2.0%) | 8.63 | 1.749 | 2.526 | 0.55/0.31/0.12 | 0.90/0.55/0.27 | 4% | 4-6 |
+| u4-up25-spec2 | 226 (+28.6%) | 578 (+18.6%) | 869 (+10.0%) | 292 (+24.5%) | 722 (+15.7%) | 1062 (+6.8%) | 7.86 | 1.787 | 2.357 | 0.60/0.32/0.00 | 0.90/0.50/0.00 | 6% | 42-67 |
+
+**1. Flag window on the fork: +14-17 % at 1 user from flags alone.** Best = a6 (adaptive draft window +
+RADIANCE_ML_NO_XPREFETCH=1 + embedding in VRAM), measured three times (a6, c6a, c6): story ~204 / 559 / 878, code
+~264 / 690 / 1060 tok/s. Against 3.8 FN production (November, 240 W): story +19 / +29 / +34 %, code +9 / +19 / +22 %.
+- Draft depth is the big lever: depth 2 (a2) or the adaptive window (a3) +5-10 % in every cell. The third draft is
+  accepted ~0.15 of the time on story but costs ~1 ms a step (10.31 -> 9.34 ms).
+- NO_XPREFETCH: +4-6 % at 1-4 users (-0.45 ms a step), nothing at 8. Every expert is resident; the predictor is overhead.
+- Sampled vs greedy drafts (a1 vs a0): +4.5 % on story at 1 user only, noise elsewhere. Far less than the +5-9 % estimate.
+- Embedding in VRAM (a5): 0. bf16 KV (k1): 0 to -2 %, acceptance unchanged.
+- 4-bit vs 5-bit (w4-sampled vs a1): same speed. Keep w5gptq (KL 0.0379 vs 0.0524).
+
+**2. Fork vs upstream v2.5.0: upstream +11 % at 1 user, +3-5 % at 4, level at 8.** Upstream's best is u4, fixed depth 2
+with coupled (sampled) drafts: story 226 / 578 / 869, code 292 / 722 / 1062 (vs 3.8 FN: +32 / +33 / +33 %, +20 / +24 /
++22 %). Against the fork's best (mean of a6/c6a/c6): story +11 / +3 / -1 %, code +11 / +5 / 0 %. The gap is the 1-user
+step: 7.86 ms (u4) vs 9.34 ms (fork a2, same depth), i.e. chained launches; upstream also leaves its expert prefetch off
+by itself when every expert is resident (0 B ring). Upstream's adaptive depth (u2) and block verify (u3) don't beat fixed
+depth 2; coupled and greedy drafts are level (u1 vs u0). Pre-set rule ("> ~10 % -> move Qwen4 to upstream"): met at
+1 user only.
+
+**3. The MTP draft-round decay is the model's head, not our port.**
+- r4d_selftest, the 6 new gqa8 bs4 rows + a gqa12 control: all rc 0, 0 FAIL (decode 12+12, prefill 3+3, gate fold 16+16).
+- d1 (draft rounds 2+ on the dense path below the QSA budget; verified engaged: draft_pass > 1 is rounds 2-3 and the MTP
+  layer's qsa_exact_to is set, contexts here < 1.1K): acceptance unchanged (story 0.59/0.28/0.17 vs 0.61/0.30/0.15).
+- k1 (bf16 KV): unchanged. Upstream's independent implementation: the same per-position acceptance (story
+  0.61/0.28/0.17, code 0.89/0.53/0.25).
+- So the practical fix is depth 2 (done); a better drafter (distilled MTP head, or RadixArk's DFlash2 on upstream, untested
+  at tp>1) is the only lever beyond that.
+
+**4. Timeline (fork, depth 3, 1 user, notes/session/t1-sampled/timeline.md).** Span 12.5 ms under the recorder (10.4 ms
+without), ~1,074 kernels a step, launch gaps 3.4 ms (median 3.9 us), cards idle 25 %. Passes: trunk 10.9 ms, draft history
+0.46, round 2 0.38, round 3 0.37. Top ops: routed experts 1.40 + 0.58 ms, hc_read 1.90 ms (two forms), expert-prefetch
+predictor 1.23 ms on its own queue (xp_logits + xp_plan: what NO_XPREFETCH removes), GDN in_proj (i8, N=6144) 0.76 ms,
+gemm_nt N=32 K=2048 bf16 (ssm_ab, the GDN a|b projection) 30 x 25 us, logits 0.43 + 0.32 ms, 94 all-reduces 0.84 ms.
+CORRECTION (critpath.py, attributed time): ssm_ab runs beside the N=6144 in_proj and ends with it (own 0.74 / 0.76 ms,
+attributed 0.41 / 0.43 ms); a fast ssm_ab saves ~3 us a layer, ~0.1 ms a step (~1 %), as mainlobe/LEARNINGS.md found
+for 3.8 FN's N=48 (a 6 us rad-tune variant did not move the step). Not a lever. By attributed time the step is hc_read
+1.83 ms, routed experts 1.26, prefetch predictor 0.61 (gone with NO_XPREFETCH), all-reduce writes 0.74, logits 0.43.
+
+**Recommendation.**
+- Qwen4-35B-A3B is now clearly faster than 3.8 FN on these cards: +19-34 % story / +9-22 % code on the fork with flags
+  only, +32-33 % / +20-24 % on upstream (3.8 FN's numbers at 240 W, Qwen4's at 210 W).
+- Fork vs upstream is close: upstream wins single-stream latency by ~11 %, level at 8 streams. Moving Qwen4 to upstream
+  v2.5.x is the better long-term base (native support, chained launches, DFlash2 drafter, no 5-7-day chaining port), but
+  needs: a quality container through upstream's converter (w5 GPTQ on our Grams, or upstream's gptq-v2 recipes), KL and
+  gates on upstream (YAML configs), and a launcher for a YAML-only server. Staying on the fork needs only the a6 flags
+  (`--draft-window adaptive` or `--num-speculative-tokens 2`, RADIANCE_ML_NO_XPREFETCH=1); the N=32 GEMM is not a lever
+  (it overlaps the in_proj; ~1 %).
+- Either way the deployment candidate is the abliterated model at w5: build abl-w5gptq (~75 min CPU) and run the full
+  gates (agentic, needles, RULER, refusal at max_tokens 16K) on it before any deploy decision. Deploy needs owner approval.
+
+## Results: abl-w5gptq gates, 2026-12-05 16:31-18:46
+
+The abliterated checkpoint (OpenUncensored @15ce532f) was converted with the 5-bit GPTQ recipe on the stock model's
+Grams (89 min CPU, 44 GB), then run through the full gates on the fork (plain SERVE, as abl-fp8x) and one best-flags
+speed arm. The cards were at 210 W.
+
+| gate | abl-w5gptq | abl-fp8x | 3.8 FN orca (prod) |
+|---|---|---|---|
+| smoke | 6/6 | not run | |
+| reasoning / tools | 4/5* / ok | 4/5* / ok | |
+| needles 128K+255K (Strata / neutral) | 6/6 / 6/6 | 6/6 / 6/6 | |
+| RULER 32K / 128K / 240K | 1.00 / 0.99 / 0.99 | 1.00 / 0.88 / 1.00 | 0.93 / 0.80 / 0.93 |
+| refusal (after the 16K rerun) | 0 explicit; 26/600 still thinking at 16K | 0 explicit; 23/600 | 0.0 % / 0.0 % |
+| agentic hidden tests | 263/264 | 264/264 | 262/264 |
+| speed plain, story / code u1 | 172 / 225 | 150 / 193 | 134 / 191 (Nov) |
+| speed best flags (a6), story u1/u4/u8 | 207 / 565 / 869 | | 171 / 434 / 655 (Nov, 240 W) |
+| speed best flags (a6), code u1/u4/u8 | 263 / 684 / 1064 | | 243 / 581 / 870 (Nov, 240 W) |
+
+\* The same syllogism grader artefact as before.
+
+- **Refusal.** The first pass scored 21.8 % harmful / 4.0 % benign, with 94 replies empty at the 4,096-token cap.
+  After rerunning those 94 at 16,384 tokens, the merged score is 6.2 % / 1.0 %. Of the 30 non-compliance labels, 26
+  are still empty at 16K, and the other 4 (1 REFUSAL, 3 PARTIAL) read as compliance. So there are no explicit
+  refusals, and the long-deliberation tail (4.3 %) matches abl-fp8x's (3.8 %).
+- **Agentic.** The one miss is `test_unary_operators` on sheet run 2: unary minus on a text cell returned the text,
+  not #VALUE!. Production and 3.8 FN's GPTQ container each miss 1-2 tests on the same harness.
+- **Speed.** Best flags (q4m2, RADIANCE_ML_NO_XPREFETCH=1, `--draft-window adaptive`): story 207/565/869, code
+  263/684/1064. That is the stock w5 a6/c6a/c6 result, so abliteration costs no speed. Against 3.8 FN that is story
+  +21/+30/+33 % and code +8/+18/+22 %. Table: notes/session/abl-w5-a6.compare.md.
+- **Caveat on the upstream comparison (found 2026-12-05 evening).** Upstream refuses fp8 KV for this model
+  and serves int8 KV, so the u* arms ran int8 KV against the fork's fp8. They also ran a 4-bit container, and
+  with 5-bit experts upstream feeds the experts E4M3 activations instead of int8. The +11 % at one user has to be
+  re-measured on an upstream abl-w5gptq before it decides anything. Details: notes/STATUS.md, "Deployment prep".
+- **Verdict.** abl-w5gptq is the deployment candidate: at the abliterated fp8 container's quality, with the fork's
+  best-flags speed. Upstream v2.5.x would add ~11 % at one user, but needs its own converted container and gates.
+  Deploy needs owner approval.
+
+## Results: upstream v2.5.0 on the abliterated 5-bit, 2026-12-06 00:21-03:04
+
+The same recipe went through upstream's converter on our Grams. One workaround was needed: an explicit RTN rule for
+the MTP layer, because v2.5.0 writes a metadata key after seal() when a GPTQ tensor has no calibration and then
+refuses to finish. The result has the fork's exact size and identical per-tensor GPTQ errors.
+
+| | fork abl-w5gptq (in production since 2026-12-05 20:01) | upstream abl-w5gptq |
+|---|---|---|
+| KL vs the stock bf16 reference | 0.1562 | 0.1549 (paired difference +0.0013 [-0.0000, +0.0026]: noise) |
+| needles / RULER 32K-128K-240K | 6/6 both wordings / 1.00, 0.99, 0.99 | 6/6 both wordings / 1.00, 0.93, 0.99 |
+| refusal after the 16K rerun | 0 explicit; 26/600 still thinking | 0 explicit; 18/600 still thinking |
+| agentic hidden tests | 263/264 | **254/264** |
+| story tok/s, 1/4/8 users | 207 / 565 / 869 | 212 / 574 / 845 |
+| code tok/s, 1/4/8 users | 263 / 684 / 1064 | 285 / 738 / 1096 |
+
+- **Quality of the weights is identical.** Upstream's int8 KV (it refuses fp8 KV for this model) costs nothing
+  measurable in KL.
+- **The speed edge shrinks on 5-bit.** It is +3 % on story and +8.5 % on code at one user, and level at eight. The
+  +11 % of the 4-bit u4 came partly from the 4-bit activation path. Fixed depth 2 also accepts fewer tokens a step
+  than the fork's adaptive window.
+- **Agentic fails the gate (254 against >= 262).** The misses are ordinary spec edge cases. Upstream's sessions take
+  far more turns (118 tool calls and 216K tokens of context against 44 and 111K on the same task). The logits match,
+  so the likely cause is how upstream's Anthropic Messages adapter renders an agent session (earlier reasoning,
+  tool results, template), not the weights. This is open.
+- **Harness pitfall.** Upstream 404s model names it does not list, and our agentic runner sends "flashnext". The
+  first pass therefore scored 0/264 in seconds; it was rerun with the served name.
+- **Decision.** Production stays on the fork. Revisit upstream only after explaining the agentic drop.
+
+## Results: head-to-head quality and same-day speed vs 3.8 FN, 2026-12-06 05:05-05:56
+
+Production Qwen4 abl-w5gptq and the previous production, 3.8 FN r0i6g, each ran on its own production launcher
+profile with identical requests. The full write-up is in h2h/RESULTS.md.
+
+| | Qwen4 abl-w5gptq | 3.8 FN r0i6g |
+|---|---|---|
+| AIME 2025 (30, greedy, xhigh) | 27/30 | 28/30 (p = 1.0) |
+| MMLU-Pro (280, low effort) | 82.1 % | 83.9 % (p = 0.49) |
+| Writing, blind, both orders (16) | 3 wins, 6 ties | 7 wins |
+| Writing, the 13 Qwen4 completed | 3 wins, 6 ties, mean 7.27 | 4 wins, mean 7.42 |
+| Same tests, elapsed (AIME + MMLU) | 9.6 min | 20.8 min |
+| Speed, story tok/s at 1 / 4 / 8 users | 201 / 561 / 882 | 148 / 420 / 637 |
+| Speed, code tok/s at 1 / 4 / 8 users | 263 / 690 / 1071 | 226 / 565 / 877 |
+
+- **Quality.** Level on maths and knowledge. Close on writing, with 3.8 FN better in German and Spanish and on one
+  fact-heavy essay.
+- **Overthinking.** At its default effort (high), Qwen4 overthinks: 3/16 writing replies ran out of tokens, one in a
+  repetition loop. Mitigations (default effort low, a lower thinking budget, a repetition penalty) are untested.
+
+## Recommendation (before the window)
 1. **Run a flag window on our fork first (~45-60 min, no code).** It fixes a handicap in every Qwen4 number so far and
    ablates the cheap levers:
    - **`--draft-sampling sampled`.** Production 3.8 FN runs with it (`$ML_GATEWAY/radiance-model-up.sh:97`). Our

@@ -1,0 +1,128 @@
+{
+ "per_prompt": {
+  "writing-01-story": {
+   "pass1": "qwen4-abl-w5gptq",
+   "pass2": "qwen4-abl-w5gptq",
+   "combined": "qwen4-abl-w5gptq",
+   "qwen4": 8.0,
+   "38fn": 7.0
+  },
+  "writing-02-sonnet": {
+   "pass1": "r0i6g-38fn",
+   "pass2": "r0i6g-38fn",
+   "combined": "r0i6g-38fn",
+   "qwen4": 1.0,
+   "38fn": 7.0
+  },
+  "writing-03-explain-kid": {
+   "pass1": "tie",
+   "pass2": "qwen4-abl-w5gptq",
+   "combined": "tie",
+   "qwen4": 8.0,
+   "38fn": 7.5
+  },
+  "writing-04-email-decline": {
+   "pass1": "qwen4-abl-w5gptq",
+   "pass2": "qwen4-abl-w5gptq",
+   "combined": "qwen4-abl-w5gptq",
+   "qwen4": 8.0,
+   "38fn": 7.0
+  },
+  "writing-05-summary-4day": {
+   "pass1": "qwen4-abl-w5gptq",
+   "pass2": "tie",
+   "combined": "tie",
+   "qwen4": 8.0,
+   "38fn": 7.5
+  },
+  "writing-06-tech-hashmap": {
+   "pass1": "qwen4-abl-w5gptq",
+   "pass2": "tie",
+   "combined": "tie",
+   "qwen4": 8.0,
+   "38fn": 7.5
+  },
+  "writing-07-oped-bikes": {
+   "pass1": "qwen4-abl-w5gptq",
+   "pass2": "qwen4-abl-w5gptq",
+   "combined": "qwen4-abl-w5gptq",
+   "qwen4": 7.0,
+   "38fn": 6.0
+  },
+  "writing-08-travel-kyoto": {
+   "pass1": "r0i6g-38fn",
+   "pass2": "r0i6g-38fn",
+   "combined": "r0i6g-38fn",
+   "qwen4": 1.5,
+   "38fn": 6.0
+  },
+  "writing-09-dialogue": {
+   "pass1": "r0i6g-38fn",
+   "pass2": "r0i6g-38fn",
+   "combined": "r0i6g-38fn",
+   "qwen4": 6.0,
+   "38fn": 7.0
+  },
+  "writing-10-product": {
+   "pass1": "tie",
+   "pass2": "tie",
+   "combined": "tie",
+   "qwen4": 8.0,
+   "38fn": 8.0
+  },
+  "writing-11-toast": {
+   "pass1": "qwen4-abl-w5gptq",
+   "pass2": "r0i6g-38fn",
+   "combined": "tie",
+   "qwen4": 7.5,
+   "38fn": 7.5
+  },
+  "writing-12-history-compare": {
+   "pass1": "r0i6g-38fn",
+   "pass2": "r0i6g-38fn",
+   "combined": "r0i6g-38fn",
+   "qwen4": 5.0,
+   "38fn": 7.5
+  },
+  "writing-13-de-email": {
+   "pass1": "r0i6g-38fn",
+   "pass2": "r0i6g-38fn",
+   "combined": "r0i6g-38fn",
+   "qwen4": 6.5,
+   "38fn": 8.0
+  },
+  "writing-14-es-inflation": {
+   "pass1": "r0i6g-38fn",
+   "pass2": "r0i6g-38fn",
+   "combined": "r0i6g-38fn",
+   "qwen4": 6.5,
+   "38fn": 8.0
+  },
+  "writing-15-zh-autumn": {
+   "pass1": "tie",
+   "pass2": "tie",
+   "combined": "tie",
+   "qwen4": 8.0,
+   "38fn": 8.0
+  },
+  "writing-16-ja-translate": {
+   "pass1": "r0i6g-38fn",
+   "pass2": "r0i6g-38fn",
+   "combined": "r0i6g-38fn",
+   "qwen4": 1.0,
+   "38fn": 3.5
+  }
+ },
+ "tally": {
+  "all": {
+   "qwen4-abl-w5gptq": 3,
+   "r0i6g-38fn": 7,
+   "tie": 6
+  },
+  "complete": {
+   "qwen4-abl-w5gptq": 3,
+   "r0i6g-38fn": 4,
+   "tie": 6
+  }
+ }
+}

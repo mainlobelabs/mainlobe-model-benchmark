@@ -1,0 +1,1 @@
+{"label": "a4-noxp-story-u4-r2", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 7.91, "total_tps": 517.5, "per_req_tps": 130.6, "steps": 559, "ms_step": 14.03, "tok_step_user": 1.832, "pos_accept": {"0": 0.62, "1": 0.32, "2": 0.171}}

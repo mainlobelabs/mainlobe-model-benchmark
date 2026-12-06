@@ -1,0 +1,24 @@
+tl rank 0: 32 steps, busy 9.17 ms/step (union), span 12.47
+attributed ms   own ms  calls  op
+        0.923    0.923   82.0  hc_read dtype=bf16 rotate=0
+        0.910    0.910   80.0  hc_read dtype=bf16 rotate=1
+        0.705    1.347   40.0  moe_gemm_q N=512 K=2048 dtype=w5nl64a8h n_expert=256
+        0.556    0.561   40.0  moe_gemm_q N=2048 K=256 dtype=w5nl64a8h n_expert=256
+        0.436    0.436   40.0  gemm_nt_q N=2048 K=2048 dtype=i8a8
+        0.430    0.430    1.0  logits_gemm dtype=bf16
+        0.427    0.809   39.0  xp_logits 
+        0.425    0.756   30.0  gemm_nt_q N=6144 K=2048 dtype=i8a8
+        0.412    0.415   40.0  ar_gather_hc_write dtype=bf16
+        0.410    0.741   30.0  gemm_nt N=32 K=2048 dtype=bf16
+        0.377    0.377   30.0  gdn_conv_recurrent_update 
+        0.326    0.326   40.0  ar_hc_write dtype=bf16
+        0.323    0.323    3.0  [draft] gemm_nt_q N=124160 K=2048 dtype=w2a8
+        0.245    0.547   40.0  gemm_nt_q N=512 K=2048 dtype=i8a8
+        0.187    0.187   40.0  router_gemm_topk_scatter K=2048 dtype=bf16 n_expert=256
+        0.181    0.425   39.0  xp_plan 
+        0.157    0.392   20.0  gemm_nt_q N=256 K=2048 dtype=i8a8
+        0.110    0.122   40.0  gated_quant_fp8 dtype=bf16
+        0.106    0.108   40.0  gemm_nt_q N=2048 K=256 dtype=i8a8
+        0.091    0.091    3.0  [draft] mtp_enter dtype=bf16
+        0.083    0.083   10.0  gemm_nt N=640 K=2048 dtype=bf16
+        0.080    0.080   12.0  [draft] hc_read dtype=bf16 rotate=0

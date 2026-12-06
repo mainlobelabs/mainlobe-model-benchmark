@@ -1,0 +1,85 @@
+=== attn_decode_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_h256_gqa8_bs4_fp8kv numeric
+  ok    attn_decode_h256_gqa8_bs4_fp8kv numeric-negctl
+  ok    attn_decode_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_h256_gqa8_bs4_fp8kv numeric
+  ok    attn_decode_h256_gqa8_bs4_fp8kv numeric-negctl
+  ok    attn_decode_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_h256_gqa8_bs4_fp8kv numeric
+  ok    attn_decode_h256_gqa8_bs4_fp8kv numeric-negctl
+  ok    attn_decode_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_h256_gqa8_bs4_fp8kv numeric
+  ok    attn_decode_h256_gqa8_bs4_fp8kv numeric-negctl
+=== attn_decode_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_h256_gqa8_bs4_bf16kv numeric
+  ok    attn_decode_h256_gqa8_bs4_bf16kv numeric-negctl
+  ok    attn_decode_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_h256_gqa8_bs4_bf16kv numeric
+  ok    attn_decode_h256_gqa8_bs4_bf16kv numeric-negctl
+  ok    attn_decode_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_h256_gqa8_bs4_bf16kv numeric
+  ok    attn_decode_h256_gqa8_bs4_bf16kv numeric-negctl
+  ok    attn_decode_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_h256_gqa8_bs4_bf16kv numeric
+  ok    attn_decode_h256_gqa8_bs4_bf16kv numeric-negctl
+=== attn_prefill_h256_gqa8_bs4_fp8kv
+  ok    attn_prefill_h256_gqa8_bs4_fp8kv
+  ok    attn_prefill_h256_gqa8_bs4_fp8kv numeric
+  ok    attn_prefill_h256_gqa8_bs4_fp8kv numeric-negctl
+=== attn_prefill_h256_gqa8_bs4_bf16kv
+  ok    attn_prefill_h256_gqa8_bs4_bf16kv
+  ok    attn_prefill_h256_gqa8_bs4_bf16kv numeric
+  ok    attn_prefill_h256_gqa8_bs4_bf16kv numeric-negctl
+=== attn_decode_gq_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_h256_gqa8_bs4_fp8kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_gq_h256_gqa8_bs4_fp8kv is byte-identical to the pair at 3 rows
+  ok    attn_decode_h256_gqa8_bs4_fp8kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_gq_h256_gqa8_bs4_fp8kv is byte-identical to the pair at 24 rows
+  ok    attn_decode_h256_gqa8_bs4_fp8kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_gq_h256_gqa8_bs4_fp8kv is byte-identical to the pair at 3 rows, int8 codes
+  ok    attn_decode_h256_gqa8_bs4_fp8kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa8_bs4_fp8kv
+  ok    attn_decode_gq_h256_gqa8_bs4_fp8kv is byte-identical to the pair at 24 rows, int8 codes
+=== attn_decode_gq_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_h256_gqa8_bs4_bf16kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_gq_h256_gqa8_bs4_bf16kv is byte-identical to the pair at 3 rows
+  ok    attn_decode_h256_gqa8_bs4_bf16kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_gq_h256_gqa8_bs4_bf16kv is byte-identical to the pair at 24 rows
+  ok    attn_decode_h256_gqa8_bs4_bf16kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_gq_h256_gqa8_bs4_bf16kv is byte-identical to the pair at 3 rows, int8 codes
+  ok    attn_decode_h256_gqa8_bs4_bf16kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa8_bs4_bf16kv
+  ok    attn_decode_gq_h256_gqa8_bs4_bf16kv is byte-identical to the pair at 24 rows, int8 codes
+=== attn_decode_gq_h256_gqa12_fp8kv
+  ok    attn_decode_h256_gqa12_fp8kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa12_fp8kv
+  ok    attn_decode_gq_h256_gqa12_fp8kv is byte-identical to the pair at 3 rows
+  ok    attn_decode_h256_gqa12_fp8kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa12_fp8kv
+  ok    attn_decode_gq_h256_gqa12_fp8kv is byte-identical to the pair at 24 rows
+  ok    attn_decode_h256_gqa12_fp8kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa12_fp8kv
+  ok    attn_decode_gq_h256_gqa12_fp8kv is byte-identical to the pair at 3 rows, int8 codes
+  ok    attn_decode_h256_gqa12_fp8kv
+  ok    gate_quant_fp8
+  ok    attn_decode_gq_h256_gqa12_fp8kv
+  ok    attn_decode_gq_h256_gqa12_fp8kv is byte-identical to the pair at 24 rows, int8 codes

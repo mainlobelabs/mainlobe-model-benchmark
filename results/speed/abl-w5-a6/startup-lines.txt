@@ -1,0 +1,12 @@
+I[0] sampler: RADIANCE_VERIFY_FAST -- no temperature launch on a step whose rows are all at temperature 0 or 1 (MAINLOBE)
+I speculation: 'mtp' drafts 3 token(s) a step in 3 serial pass(es); prompt lookup fills in for any sequence it declines
+I speculation: sampled drafts -- q over 64 rescored candidates a draft row, at most 16 kept (--draft-support 64, margin 4); verify by min(1, p/q) and the residual. Greedy requests keep greedy drafts and exact match
+I[0] sampler: RADIANCE_VERIFY_FAST -- no temperature launch on a step whose rows are all at temperature 0 or 1 (MAINLOBE)
+I[0] sampler: RADIANCE_VERIFY_FAST -- no temperature launch on a step whose rows are all at temperature 0 or 1 (MAINLOBE)
+I[0] sampler: RADIANCE_VERIFY_FAST -- no temperature launch on a step whose rows are all at temperature 0 or 1 (MAINLOBE)
+I placement: token embedding (485.00 MiB a rank) ram (default): pinned in host memory and read over the link in place, so its VRAM goes to the KV cache and the experts
+  expert prefetch      8.00 MiB   the next-layer prefetch's ring of expert units and buffers
+I[0] placement: 'token_embd.weight' (485.00 MiB) in the pinned host pool, read in place (--embedding-placement ram, the default)
+I[1] placement: 'token_embd.weight' (485.00 MiB) in the pinned host pool, read in place (--embedding-placement ram, the default)
+W MAINLOBE: RADIANCE_ML_NO_XPREFETCH -- next-layer expert prefetch off
+I draft depth: adaptive, 1..3; a sequence stops at the first draft emitted less than 10% of the time, and the depth moves at +2% at most every 8 steps

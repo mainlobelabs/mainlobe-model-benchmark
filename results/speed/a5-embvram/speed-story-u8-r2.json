@@ -1,0 +1,1 @@
+{"label": "a5-embvram-story-u8-r2", "users": 8, "temp": 1.0, "kind": "story", "tokens": 8192, "wall_s": 10.29, "total_tps": 795.8, "per_req_tps": 101.2, "steps": 573, "ms_step": 17.8, "tok_step_user": 1.787, "pos_accept": {"0": 0.609, "1": 0.307, "2": 0.174}}

@@ -1,0 +1,1 @@
+{"label": "a0-greedy-story-u4-r1", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 8.12, "total_tps": 504.2, "per_req_tps": 126.6, "steps": 562, "ms_step": 14.33, "tok_step_user": 1.822, "pos_accept": {"0": 0.609, "1": 0.309, "2": 0.171}}

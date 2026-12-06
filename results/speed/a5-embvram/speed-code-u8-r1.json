@@ -1,0 +1,1 @@
+{"label": "a5-embvram-code-u8-r1", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 8.41, "total_tps": 973.8, "per_req_tps": 124.9, "steps": 437, "ms_step": 19.02, "tok_step_user": 2.343, "pos_accept": {"0": 0.879, "1": 0.491, "2": 0.27}}

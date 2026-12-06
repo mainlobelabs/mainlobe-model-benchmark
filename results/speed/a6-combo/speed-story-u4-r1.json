@@ -1,0 +1,1 @@
+{"label": "a6-combo-story-u4-r1", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 7.2, "total_tps": 569.2, "per_req_tps": 145.9, "steps": 566, "ms_step": 12.58, "tok_step_user": 1.809, "pos_accept": {"0": 0.638, "1": 0.34, "2": 0.259}}

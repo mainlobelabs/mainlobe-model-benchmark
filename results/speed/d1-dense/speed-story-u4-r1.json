@@ -1,0 +1,1 @@
+{"label": "d1-dense-story-u4-r1", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 8.53, "total_tps": 480.2, "per_req_tps": 121.8, "steps": 585, "ms_step": 14.45, "tok_step_user": 1.75, "pos_accept": {"0": 0.581, "1": 0.285, "2": 0.183}}

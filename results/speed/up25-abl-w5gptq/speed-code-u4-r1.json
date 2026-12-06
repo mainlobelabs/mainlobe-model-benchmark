@@ -1,0 +1,1 @@
+{"label": "up25-abl-w5gptq-code-u4-r1", "users": 4, "temp": 1.0, "kind": "code", "tokens": 4096, "wall_s": 5.58, "total_tps": 733.4, "per_req_tps": 186.9, "steps": 444, "ms_step": 12.41, "tok_step_user": 2.306, "pos_accept": {"0": 0.894, "1": 0.524}}

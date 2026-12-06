@@ -1,0 +1,1 @@
+{"label": "a1-sampled-code-u1-r2", "users": 1, "temp": 1.0, "kind": "code", "tokens": 1024, "wall_s": 4.36, "total_tps": 234.9, "per_req_tps": 234.9, "steps": 411, "ms_step": 10.52, "tok_step_user": 2.491, "pos_accept": {"0": 0.886, "1": 0.497, "2": 0.37}}

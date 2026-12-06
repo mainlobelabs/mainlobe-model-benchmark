@@ -1,0 +1,1 @@
+{"label": "u3-up25-block-story-u1-r1", "users": 1, "temp": 1.0, "kind": "story", "tokens": 1024, "wall_s": 5.13, "total_tps": 199.5, "per_req_tps": 199.6, "steps": 594, "ms_step": 8.59, "tok_step_user": 1.724, "pos_accept": {"0": 0.539, "1": 0.309, "2": 0.101}}

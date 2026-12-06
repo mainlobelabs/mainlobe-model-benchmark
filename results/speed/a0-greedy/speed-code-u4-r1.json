@@ -1,0 +1,1 @@
+{"label": "a0-greedy-code-u4-r1", "users": 4, "temp": 1.0, "kind": "code", "tokens": 4096, "wall_s": 6.61, "total_tps": 619.3, "per_req_tps": 162.2, "steps": 439, "ms_step": 14.9, "tok_step_user": 2.333, "pos_accept": {"0": 0.87, "1": 0.554, "2": 0.286}}

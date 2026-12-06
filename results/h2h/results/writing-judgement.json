@@ -1,0 +1,114 @@
+[
+  {
+    "id": "writing-01-story",
+    "winner": 2,
+    "score1": 7,
+    "score2": 8,
+    "reason": "Both are moving and near 400 words. Response 2 is fresher and holds together better: the pencilled reply and the closing line about the light land well, while Response 1 has small logic slips, such as aged wax on a recent letter."
+  },
+  {
+    "id": "writing-02-sonnet",
+    "winner": 2,
+    "score1": 1,
+    "score2": 7,
+    "reason": "Response 1 is empty. Response 2 is a proper 14-line Shakespearean sonnet with clear tram imagery, though some lines are filler ('frozen row', 'no-man's lands') and the metre slips."
+  },
+  {
+    "id": "writing-03-explain-kid",
+    "winner": "tie",
+    "score1": 8,
+    "score2": 8,
+    "reason": "Response 1 is friendlier and punchier. Response 2 goes deeper (mRNA, boosters, herd immunity) but uses more jargon and has a muddled chickenpox sentence. Both are accurate and fit the audience."
+  },
+  {
+    "id": "writing-04-email-decline",
+    "winner": 2,
+    "score1": 7,
+    "score2": 8,
+    "reason": "Both decline politely and invite future work. Response 1 is gushing, with a cutesy 'Heartfelt No' subject line. Response 2 reads as more professional and adds useful notes, despite the awkward phrase 'wasn't a close call on the quality'."
+  },
+  {
+    "id": "writing-05-summary-4day",
+    "winner": 1,
+    "score1": 8,
+    "score2": 7,
+    "reason": "Both are about 150 words and balanced. Response 1 is tighter and makes sharper points (self-selected trials, sector feasibility). Response 2 is a little generic and overclaims with 'both sides agree'."
+  },
+  {
+    "id": "writing-06-tech-hashmap",
+    "winner": 2,
+    "score1": 7,
+    "score2": 8,
+    "reason": "Both are solid for a junior developer, and both get a peripheral fact wrong (Response 1 on Python's dict; Response 2 on Java's incremental resizing and libc++). Response 2 explains cache locality and gives practical takeaways with more insight. Response 1 is nicely visual, but its code sketch has a tombstone bug."
+  },
+  {
+    "id": "writing-07-oped-bikes",
+    "winner": 2,
+    "score1": 6,
+    "score2": 7,
+    "reason": "Response 1 has punchy lines but undermines itself with shaky or contradictory claims: 'painted' protected lanes, an invented 90% figure, and cars parked 'fifteen minutes a day'. Response 2 is more measured and persuasive, with a strong storage-versus-movement frame, despite a 95%/four-fifths slip."
+  },
+  {
+    "id": "writing-08-travel-kyoto",
+    "winner": 2,
+    "score1": 2,
+    "score2": 6,
+    "reason": "Response 1 is cut off mid-sentence before Day 1, so it is a failed answer. Response 2 is a complete, specific day-by-day plan with costs, but it has real errors: Keihan does not reach Arashiyama, it mislabels the ¥1,100 pass and gets Kinkaku-ji's opening time wrong, and its Day 2 route zigzags."
+  },
+  {
+    "id": "writing-09-dialogue",
+    "winner": 2,
+    "score1": 6,
+    "score2": 7,
+    "reason": "Both are dialogue-led and have strong moments. Response 1's backstory and staging are confusing (the keys, who pays for the storage unit, two people sitting on a cone). Response 2's reconciliation arc is clearer, and the sugar-packet and pie motifs give it a satisfying ending."
+  },
+  {
+    "id": "writing-10-product",
+    "winner": "tie",
+    "score1": 8,
+    "score2": 8,
+    "reason": "Both are about 120 words, warm and usable. Response 1 gives more practical detail (colours, care), while Response 2 is more evocative and has a good scarcity hook. Both lean on mild clichés."
+  },
+  {
+    "id": "writing-11-toast",
+    "winner": 2,
+    "score1": 7,
+    "score2": 8,
+    "reason": "Response 1 has some funny lines ('medium-rare lasagna') but runs long and repeats the smoke-alarm joke. Response 2 is genuinely short, lands its jokes cleanly, and adds a warm turn that makes it work as a toast."
+  },
+  {
+    "id": "writing-12-history-compare",
+    "winner": 2,
+    "score1": 5,
+    "score2": 7,
+    "reason": "Response 1 is more specific but contains several factual errors: Churchill had real military experience, the 'mercy toward France in 1940' claim is wrong, and Churchill was not 'politically destroyed' (he returned as PM in 1951). Response 2 is more generic but accurate and well balanced."
+  },
+  {
+    "id": "writing-13-de-email",
+    "winner": 2,
+    "score1": 6,
+    "score2": 8,
+    "reason": "Response 1 is short but invents a hot-water fault and has a clumsy 'weder ... noch' sentence. Response 2 is natural, polite German that fits the request, though slightly long and with one clunky clause."
+  },
+  {
+    "id": "writing-14-es-inflation",
+    "winner": 2,
+    "score1": 6,
+    "score2": 8,
+    "reason": "Response 1 is thorough but too long for 'tono sencillo' and has language and logic slips: 'inflación propiamente dicha' where it means hiperinflación, 'los deudas', 'dinero rendido', and contradictory behaviour bullets. Response 2 is simple, fluent and accurate, with good everyday examples."
+  },
+  {
+    "id": "writing-15-zh-autumn",
+    "winner": "tie",
+    "score1": 8,
+    "score2": 8,
+    "reason": "Both are fluent, vivid Chinese prose. Response 1 is more cohesive and closer to 200 characters but uses stock imagery. Response 2 has fresher, more concrete scenes but runs longer and is a little list-like."
+  },
+  {
+    "id": "writing-16-ja-translate",
+    "winner": 2,
+    "score1": 1,
+    "score2": 4,
+    "reason": "Response 1 is empty. Response 2 eventually gives a natural, accurate translation, but only after a long visible loop of broken drafts with English left in, so what the user receives is badly messy."
+  }
+]

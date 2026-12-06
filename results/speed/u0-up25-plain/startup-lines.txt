@@ -1,0 +1,9 @@
+I speculation: 'mtp' drafts 3 token(s) a step in 3 serial pass(es); prompt lookup fills in for any sequence it declines
+I placement: token embedding (485.00 MiB a rank) ram (default): pinned in host memory and read over the link in place, so its VRAM goes to the KV cache and the experts
+  expert prefetch           0 B   the next-layer prefetch's ring of expert units and buffers
+I[0] placement: 'token_embd.weight' (485.00 MiB) in the pinned host pool, read in place (--embedding-placement ram, the default)
+I[1] placement: 'token_embd.weight' (485.00 MiB) in the pinned host pool, read in place (--embedding-placement ram, the default)
+I   --embedding-placement              ram                                         [auto]
+I                                          expert prefetch           0 B   the next-layer prefetch's ring of expert units and buffers
+I                                        the host pool holds the 485.00 MiB the placement flags put there (the token embedding, the encoder towers, the drafter's experts) beside the weights placed in it
+I        fix: more VRAM for the experts: a shorter --max-model-len or fewer --max-num-seqs, --embedding-placement ram, --kv-cache-dtype i8, or more cards (--tp)

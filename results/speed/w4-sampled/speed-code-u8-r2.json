@@ -1,0 +1,1 @@
+{"label": "w4-sampled-code-u8-r2", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 8.19, "total_tps": 1000.3, "per_req_tps": 127.1, "steps": 418, "ms_step": 19.35, "tok_step_user": 2.45, "pos_accept": {"0": 0.894, "1": 0.52, "2": 0.282}}

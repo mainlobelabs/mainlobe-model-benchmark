@@ -1,0 +1,1 @@
+{"label": "a3-adaptive-code-u8-r2", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 7.75, "total_tps": 1057.3, "per_req_tps": 134.1, "steps": 442, "ms_step": 17.31, "tok_step_user": 2.317, "pos_accept": {"0": 0.904, "1": 0.496, "2": 0.208}}

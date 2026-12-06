@@ -1,0 +1,1 @@
+{"label": "u4-up25-spec2-story-u4-r2", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 7.16, "total_tps": 571.7, "per_req_tps": 144.4, "steps": 588, "ms_step": 12.06, "tok_step_user": 1.741, "pos_accept": {"0": 0.592, "1": 0.289}}

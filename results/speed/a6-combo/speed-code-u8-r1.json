@@ -1,0 +1,1 @@
+{"label": "a6-combo-code-u8-r1", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 7.61, "total_tps": 1077.1, "per_req_tps": 136.5, "steps": 431, "ms_step": 17.42, "tok_step_user": 2.376, "pos_accept": {"0": 0.914, "1": 0.526, "2": 0.251}}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "writing-01-story",
+    "winner": 1,
+    "score1": 8,
+    "score2": 7,
+    "reason": "Both are complete stories of about 400 words. Response 1's buried letter and the keeper's pencilled reply are more original and haunting; Response 2 is warm and coherent but leans on stock images ('smiling like a fool', the coffee-stain/crying image)."
+  },
+  {
+    "id": "writing-02-sonnet",
+    "winner": 1,
+    "score1": 7,
+    "score2": 1,
+    "reason": "Response 2 is empty. Response 1 is a proper 14-line Shakespearean sonnet with Melbourne detail (Flinders Street, green-and-yellow tram, Yarra), despite some loose metre and a filler phrase ('no-man's lands')."
+  },
+  {
+    "id": "writing-03-explain-kid",
+    "winner": 1,
+    "score1": 8,
+    "score2": 7,
+    "reason": "Both are accurate and friendly. Response 1 goes further in ways a curious child would value (types of vaccine, boosters, flu drift, herd immunity), though it has one muddled chickenpox sentence; Response 2 is livelier but thinner."
+  },
+  {
+    "id": "writing-04-email-decline",
+    "winner": 1,
+    "score1": 8,
+    "score2": 7,
+    "reason": "Both are usable templates. Response 1 is tighter and more professional, with practical notes, despite the ambiguous 'wasn't a close call' line; Response 2 is warm but effusive, and its 'Heartfelt No (For Now)' subject line is too cute for a business email."
+  },
+  {
+    "id": "writing-05-summary-4day",
+    "winner": "tie",
+    "score1": 8,
+    "score2": 8,
+    "reason": "Both land at about 150 words and stay balanced. Response 1 is smooth prose; Response 2's For/Against labels and its point about self-selected trials are equally strong."
+  },
+  {
+    "id": "writing-06-tech-hashmap",
+    "winner": "tie",
+    "score1": 8,
+    "score2": 8,
+    "reason": "Both are thorough and well pitched for a junior developer. Response 1 has deeper practical insight but some factual slips (Java doesn't resize incrementally; libc++ uses chaining). Response 2 has good analogies, tables and code, but its Python 'chaining semantics' claim is wrong and its tombstone insert can create duplicate keys."
+  },
+  {
+    "id": "writing-07-oped-bikes",
+    "winner": 1,
+    "score1": 7,
+    "score2": 6,
+    "reason": "Both are about 300 words with a strong voice. Response 1 builds a coherent storage-versus-movement thesis, though it has slips (95% vs 'four-fifths', a self-undermining 'evidence inconsistent' line). Response 2 relies on precise statistics that look invented, calls a protected lane 'painted', and ends on a muddled line."
+  },
+  {
+    "id": "writing-08-travel-kyoto",
+    "winner": 1,
+    "score1": 6,
+    "score2": 1,
+    "reason": "Response 2 is cut off mid-sentence before any day-by-day plan, so it fails. Response 1 is detailed and well budgeted but has real practical errors (Keihan doesn't go to Arashiyama; Tofuku-ji is north of Inari, not south; a dubious sake venue)."
+  },
+  {
+    "id": "writing-09-dialogue",
+    "winner": 1,
+    "score1": 7,
+    "score2": 6,
+    "reason": "Both are dialogue-led reconciliation scenes with real emotional beats. Response 1 is clearer and its sugar-packet and pie ending lands, though some details are muddled (the waitress sitting down, the timeline). Response 2 has strong lines but more confusing logistics (the 'wrong keys', both sitting on a cone, who owns the storage unit)."
+  },
+  {
+    "id": "writing-10-product",
+    "winner": "tie",
+    "score1": 8,
+    "score2": 8,
+    "reason": "Both are close to 120 words and polished. Response 1 is more evocative and ends on a scarcity hook; Response 2 gives more practical detail (colours, microwave-safe, the handle and lip). Equal overall."
+  },
+  {
+    "id": "writing-11-toast",
+    "winner": 2,
+    "score1": 7,
+    "score2": 8,
+    "reason": "Response 1 is short and has heart, but its jokes land unevenly. Response 2 is longer yet still toast-length and simply funnier (the Garmin squint, 'Is the smoke supposed to be this colour?', 'lycra-clad disaster'), though it repeats the smoke joke and includes an emoji."
+  },
+  {
+    "id": "writing-12-history-compare",
+    "winner": 1,
+    "score1": 8,
+    "score2": 5,
+    "reason": "Response 1 is a balanced, accurate comparison of about 300 words. Response 2 is vivid but has several factual errors: it says Churchill had only token military experience, credits him with mercy toward France in 1940, says he was ousted 'days after victory' and 'politically destroyed', and misspells 'steeled'."
+  },
+  {
+    "id": "writing-13-de-email",
+    "winner": 1,
+    "score1": 8,
+    "score2": 7,
+    "reason": "Both are fluent and polite. Response 1 is friendly, natural and complete. Response 2 is concise and gives useful availability placeholders, but it claims there is no hot water (not in the prompt) and the sentence saying so is awkward."
+  },
+  {
+    "id": "writing-14-es-inflation",
+    "winner": 1,
+    "score1": 8,
+    "score2": 7,
+    "reason": "Response 1 is simple, natural and accurate, as asked. Response 2 is more comprehensive but long for a 'tono sencillo', with errors ('se habla de inflación' where it means hiperinflación, 'los deudas')."
+  },
+  {
+    "id": "writing-15-zh-autumn",
+    "winner": "tie",
+    "score1": 8,
+    "score2": 8,
+    "reason": "Both are vivid, natural pieces near 200 characters. Response 1 is fresher and more cinematic (roasted chestnuts, the cooling quilt); Response 2 is classic and polished (osmanthus, reeds, kitchen smoke). Equal quality."
+  },
+  {
+    "id": "writing-16-ja-translate",
+    "winner": 1,
+    "score1": 3,
+    "score2": 1,
+    "reason": "Response 2 is empty. Response 1 eventually gives a good, natural translation, but only after a visible loop of broken half-English attempts and apologies, which is a badly degraded answer."
+  }
+]

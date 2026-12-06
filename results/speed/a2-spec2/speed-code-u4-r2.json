@@ -1,0 +1,1 @@
+{"label": "a2-spec2-code-u4-r2", "users": 4, "temp": 1.0, "kind": "code", "tokens": 4096, "wall_s": 6.2, "total_tps": 660.2, "per_req_tps": 167.5, "steps": 447, "ms_step": 13.72, "tok_step_user": 2.291, "pos_accept": {"0": 0.876, "1": 0.514}}

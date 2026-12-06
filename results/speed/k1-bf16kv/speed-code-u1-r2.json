@@ -1,0 +1,1 @@
+{"label": "k1-bf16kv-code-u1-r2", "users": 1, "temp": 1.0, "kind": "code", "tokens": 1024, "wall_s": 4.45, "total_tps": 229.9, "per_req_tps": 229.9, "steps": 418, "ms_step": 10.57, "tok_step_user": 2.45, "pos_accept": {"0": 0.907, "1": 0.462, "2": 0.297}}

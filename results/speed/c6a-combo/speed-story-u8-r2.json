@@ -1,0 +1,1 @@
+{"label": "c6a-combo-story-u8-r2", "users": 8, "temp": 1.0, "kind": "story", "tokens": 8192, "wall_s": 9.01, "total_tps": 909.1, "per_req_tps": 115.4, "steps": 635, "ms_step": 14.05, "tok_step_user": 1.613, "pos_accept": {"0": 0.621, "1": 0.353, "2": 0.24}}

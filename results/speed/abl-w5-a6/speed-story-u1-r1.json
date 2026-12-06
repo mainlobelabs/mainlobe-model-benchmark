@@ -1,0 +1,1 @@
+{"label": "abl-w5-a6-story-u1-r1", "users": 1, "temp": 1.0, "kind": "story", "tokens": 1024, "wall_s": 4.95, "total_tps": 207.0, "per_req_tps": 207.1, "steps": 560, "ms_step": 8.77, "tok_step_user": 1.829, "pos_accept": {"0": 0.618, "1": 0.335, "2": 0.333}}

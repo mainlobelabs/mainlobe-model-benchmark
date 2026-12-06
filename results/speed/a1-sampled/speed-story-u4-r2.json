@@ -1,0 +1,1 @@
+{"label": "a1-sampled-story-u4-r2", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 8.38, "total_tps": 489.1, "per_req_tps": 125.8, "steps": 576, "ms_step": 14.4, "tok_step_user": 1.778, "pos_accept": {"0": 0.606, "1": 0.314, "2": 0.205}}

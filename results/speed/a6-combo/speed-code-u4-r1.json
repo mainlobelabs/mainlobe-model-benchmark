@@ -1,0 +1,1 @@
+{"label": "a6-combo-code-u4-r1", "users": 4, "temp": 1.0, "kind": "code", "tokens": 4096, "wall_s": 5.86, "total_tps": 698.7, "per_req_tps": 176.1, "steps": 422, "ms_step": 13.71, "tok_step_user": 2.427, "pos_accept": {"0": 0.91, "1": 0.539, "2": 0.28}}

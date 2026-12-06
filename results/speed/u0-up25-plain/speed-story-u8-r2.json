@@ -1,0 +1,1 @@
+{"label": "u0-up25-plain-story-u8-r2", "users": 8, "temp": 1.0, "kind": "story", "tokens": 8192, "wall_s": 10.57, "total_tps": 775.2, "per_req_tps": 100.2, "steps": 612, "ms_step": 17.12, "tok_step_user": 1.673, "pos_accept": {"0": 0.569, "1": 0.281, "2": 0.162}}

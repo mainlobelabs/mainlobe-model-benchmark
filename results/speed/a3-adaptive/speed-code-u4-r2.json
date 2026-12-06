@@ -1,0 +1,1 @@
+{"label": "a3-adaptive-code-u4-r2", "users": 4, "temp": 1.0, "kind": "code", "tokens": 4096, "wall_s": 6.05, "total_tps": 676.5, "per_req_tps": 170.2, "steps": 435, "ms_step": 13.75, "tok_step_user": 2.354, "pos_accept": {"0": 0.895, "1": 0.525}}

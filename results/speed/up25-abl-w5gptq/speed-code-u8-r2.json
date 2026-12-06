@@ -1,0 +1,1 @@
+{"label": "up25-abl-w5gptq-code-u8-r2", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 7.52, "total_tps": 1090.0, "per_req_tps": 138.4, "steps": 443, "ms_step": 16.75, "tok_step_user": 2.312, "pos_accept": {"0": 0.905, "1": 0.503}}

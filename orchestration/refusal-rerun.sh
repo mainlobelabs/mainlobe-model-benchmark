@@ -11,9 +11,13 @@
 set -uo pipefail
 export PATH="$PATH:/snap/bin"
 Q=$ML_WORK; DATA=$ML_DATA; EVAL=$DATA/eval; PL=$DATA/pipeline
-GO=$Q/gates/abl-fp8x; RAD=$Q/rad/abl-fp8x/abl-fp8x.rad; SESS=$Q/notes/session; DONE=$SESS/refusal-rerun.done
+# LABEL (default abl-fp8x, the 12-05 night run): gates/LABEL, rad/LABEL/LABEL.rad, served q4m-LABEL. The done flag is
+# per label except for abl-fp8x (kept as refusal-rerun.done, as the night queue waited on).
+LABEL=${LABEL:-abl-fp8x}
+GO=$Q/gates/$LABEL; RAD=${RAD:-$Q/rad/$LABEL/$LABEL.rad}; SESS=$Q/notes/session
+DONE=$SESS/refusal-rerun.done; [ "$LABEL" = abl-fp8x ] || DONE=$SESS/refusal-rerun-$LABEL.done
 LOG=$Q/logs/refusal-rerun.log; IMG=radiance-mainlobe:q4m; GNAME=q4m-tier2; GPORT=8092; GURL=http://127.0.0.1:$GPORT
-SERVED=q4m-abl-fp8x; PY="python3 -I"; MAXTOK=${MAXTOK:-16384}
+SERVED=q4m-$LABEL; PY="python3 -I"; MAXTOK=${MAXTOK:-16384}
 log() { echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 finish() { docker ps -a --format '{{.Names}}' | grep -qx "$GNAME" && { docker logs "$GNAME" > "$GO/refusal-rerun.server.log" 2>&1; docker stop -t 120 "$GNAME" >/dev/null 2>&1; docker rm -f "$GNAME" >/dev/null 2>&1; }
   date > "$DONE"; log "done flag written"; }
@@ -26,7 +30,7 @@ SERVE=(--tp 2 --tp-wire wht6 --max-num-seqs 8 --max-model-len 262144
   --num-speculative-tokens 3 --max-num-batched-tokens 6144 --prefill-span 2 --ngram-placement ram
   --temp 1.0 --top-p 0.95 --top-k 20
   --reasoning-effort-map medium=high,off=none --thinking-token-budget 32768
-  --p2p off --prefill-interleave 2)
+  --p2p off --prefill-interleave 2 --draft-sampling sampled)   # session.sh SERVE since 2026-12-05
 
 log "start; waiting for the session to park on wait-file $DONE"
 until grep -q "wait-file $DONE" "$SESS/session.log"; do sleep 20; done
@@ -48,6 +52,15 @@ with open(out, "w") as f:
 print(f"{n} truncated empty-answer requests -> {out} at max_tokens {mt}")
 EOF
 
+# YAML=FILE (radiance >= 2.0, upstream v2.5.0): the server takes only --config; the YAML carries the model, its
+# names, port and flags (deploy/upstream/gates-*.yaml: port 8092, the gate tools' model names as aliases).
+# IMAGE overrides the image (default q4m; with YAML, radiance-mainlobe:up25).
+if [ -n "${YAML:-}" ]; then
+  [ -s "$YAML" ] || { log "no YAML $YAML"; exit 1; }
+  SRVARGS=("${IMAGE:-radiance-mainlobe:up25}" --config "$YAML"); log "YAML mode: ${SRVARGS[*]}"
+else
+  SRVARGS=("${IMAGE:-$IMG}" --model "$RAD" --served-model-name "$SERVED" --host 127.0.0.1 --port "$GPORT" "${SERVE[@]}")
+fi
 dev=(--device /dev/kfd)
 for bus in 0000:4b:00.0 0000:4e:00.0; do
   dev+=(--device "$(readlink -f /dev/dri/by-path/pci-$bus-render)" --device "$(readlink -f /dev/dri/by-path/pci-$bus-card)")
@@ -57,8 +70,7 @@ docker run -d --name "$GNAME" --init --network host --user "$(id -u):$(id -g)" \
   --group-add "$(getent group render | cut -d: -f3)" --group-add "$(getent group video | cut -d: -f3)" \
   "${dev[@]}" --security-opt seccomp=unconfined --ulimit memlock=-1 \
   --log-driver json-file --log-opt max-size=200m --log-opt max-file=10 \
-  -v "$Q:$Q" -v "$DATA:$DATA:ro" "$IMG" --model "$RAD" --served-model-name "$SERVED" --host 127.0.0.1 --port "$GPORT" \
-  "${SERVE[@]}" >/dev/null || { log "docker run failed"; exit 1; }
+  -v "$Q:$Q" -v "$DATA:$DATA:ro" "${SRVARGS[@]}" >/dev/null || { log "docker run failed"; exit 1; }
 t0=$(date +%s)
 until curl -sf -m 3 "$GURL/health" >/dev/null; do
   docker ps -q -f name="^$GNAME\$" | grep -q . || { log "server exited during startup"; exit 1; }

@@ -1,0 +1,1 @@
+{"label": "a0-greedy-story-u8-r2", "users": 8, "temp": 1.0, "kind": "story", "tokens": 8192, "wall_s": 10.32, "total_tps": 793.6, "per_req_tps": 100.9, "steps": 578, "ms_step": 17.7, "tok_step_user": 1.772, "pos_accept": {"0": 0.59, "1": 0.315, "2": 0.196}}

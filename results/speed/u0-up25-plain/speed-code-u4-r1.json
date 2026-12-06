@@ -1,0 +1,1 @@
+{"label": "u0-up25-plain-code-u4-r1", "users": 4, "temp": 1.0, "kind": "code", "tokens": 4096, "wall_s": 5.97, "total_tps": 686.1, "per_req_tps": 175.4, "steps": 417, "ms_step": 14.13, "tok_step_user": 2.456, "pos_accept": {"0": 0.886, "1": 0.554, "2": 0.304}}

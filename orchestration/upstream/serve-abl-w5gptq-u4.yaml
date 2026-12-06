@@ -1,0 +1,48 @@
+# serve-abl-w5gptq-u4.yaml -- DRAFT (2026-12-05), production-like serve of the UPSTREAM abl w5 container on radiance
+# v2.5.0 (image radiance-mainlobe:up25): `radiance --config THIS`. Port 8088 = production's: do not start it while
+# radiance-model is up, and deploys need owner approval.
+#
+# = configs/up25/u4-up25-spec2.yaml (draft depth 2, coupled drafts) with these changes:
+#   - model: rad/up25-abl-w5gptq (built by deploy/upstream/convert-up25-abl-w5.sh; does not exist yet);
+#   - port 8088 (u4: 8092);
+#   - vision-tower-placement: ram, as production's SERVE (u4 left it at the auto vram);
+#   - aliases (see below).
+#
+# fp8 KV is NOT possible upstream: qwen4exp's probe does not set kv_fp8_ok, so `kv-cache-dtype: fp8` passes
+# --check (which only parses, core/main.cpp:54-59) and then fails at startup (core/engine_bringup.cpp:1369-1380;
+# core/rad_core.h:985-988). libr4d has no fp8-KV attention row for h256 gqa8 bs4 (only bf16kv, i8, i6r, i4r); the
+# fork added them. So i8 here, as the u4 arm ran.
+#
+# Model names: upstream answers 404 to a name it does not serve (core/server/front.cpp:508-528, 564-573); the fork
+# answered any name. Put every name the gateway (and any client) sends under aliases:. The 3.8 FN production id is
+# shown as an example only -- the Qwen4 id the gateway will send is not decided.
+server:
+  host: 127.0.0.1
+  port: 8088
+memory:
+  gpu-headroom-mib: 96
+models:
+  qwen4-35b-a3b-abl-w5gptq:
+    # aliases: [qwen3.8-flash-next-uncensored-orca-radiance]
+    model: $ML_WORK/rad/up25-abl-w5gptq/up25-abl-w5gptq.rad
+    tp: 2
+    tp-wire: wht6
+    max-num-seqs: 8
+    max-model-len: 262144
+    placement: expert_tiered
+    host-pool-mib: 8192
+    vision-tower-placement: ram
+    kv-cache-dtype: i8
+    prefix-cache-mib: 24576
+    num-speculative-tokens: 2
+    draft-coupling: on
+    max-num-batched-tokens: 6144
+    prefill-span: 2
+    ngram-placement: ram
+    temp: 1.0
+    top-p: 0.95
+    top-k: 20
+    reasoning-effort-map: "medium=high,off=none"
+    thinking-token-budget: 32768
+    p2p: off
+    prefill-interleave: 2

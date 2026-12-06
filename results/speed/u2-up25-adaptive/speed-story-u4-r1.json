@@ -1,0 +1,1 @@
+{"label": "u2-up25-adaptive-story-u4-r1", "users": 4, "temp": 1.0, "kind": "story", "tokens": 4096, "wall_s": 7.59, "total_tps": 540.0, "per_req_tps": 138.7, "steps": 603, "ms_step": 12.44, "tok_step_user": 1.698, "pos_accept": {"0": 0.584, "1": 0.28, "2": 0.202}}

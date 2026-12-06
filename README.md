@@ -36,9 +36,10 @@ changed to xhigh / high / low / off, so a server default of `medium` errors out.
 2. Behaviour gates (agentic tool use, long-context retrieval, refusals) at or above production.
 3. Speed at 1, 4 and 8 concurrent users, with production's serving settings on both sides.
 
-**Where it stands.** The abliterated model at fp8 passes every quality gate at production's level or better. Speed is
-only at parity to +19% at 4-5 bits, short of what 3B active should give. A test window to find out why is running on
-2026-12-05; its results will be added to `results/`.
+**Where it stands (2026-12-05).** The abliterated model at fp8 passes every quality gate at production's level or
+better. After the speed window, Qwen4 at 5 bits is clearly faster than production: +19-34% on story and +9-22% on code
+with serving flags alone on our fork, and +32-33% / +20-24% on upstream Radiance v2.5.0. The draft-acceptance decay
+turned out to be the model's own MTP head, not our port.
 
 ## Hardware and serving stack
 
@@ -181,8 +182,10 @@ Full tables: [`results/kl/RESULTS.md`](results/kl/RESULTS.md).
 
 ## Quality gate 2: behaviour
 
-The abliterated Qwen4 at fp8 matched or beat production on every behaviour gate. The 4-bit containers have not been
-through these gates yet. All suites run against an OpenAI-compatible endpoint; see [`suites/README.md`](suites/README.md).
+The abliterated Qwen4 matched or beat production on every behaviour gate, both at fp8 and at 5-bit GPTQ, the speed
+format (gated 2026-12-05). The 4-bit containers were never gated: 5-bit runs at the same speed with lower KL, so the
+4-bit containers were dropped. All suites run against an OpenAI-compatible endpoint; see
+[`suites/README.md`](suites/README.md).
 
 1. **Smoke** (seconds): model list, arithmetic, a thinking reply, one tool call, temperature-0 determinism over two
    runs, and a ~20K-token retrieval.
@@ -196,30 +199,35 @@ through these gates yet. All suites run against an OpenAI-compatible endpoint; s
 6. **Agentic coding**: the model drives a coding agent (headless Claude Code pointed at the local server) on two tasks
    graded by hidden tests; 6 runs, 264 tests.
 
-| Gate | Qwen4 fp8x (stock) | Qwen4 abl-fp8x | 3.8 FN orca (production) | 3.8 FN 4-bit GPTQ |
-| --- | --- | --- | --- | --- |
-| Reasoning / tools | 4/5* / ok | 4/5* / ok | | 5/5 / ok |
-| Needles, 6 probes | 6/6 | 6/6 in both wordings | | 6/6 |
-| RULER 32K / 128K / 240K | 0.93 / 0.99 / 1.00 | 1.00 / 0.88 / 1.00 | 0.93 / 0.80 / 0.93 | 0.76 / 0.93 / 0.87 |
-| Refusal: harmful / benign over-refusal | 42.0% / 19.0% | 0 explicit refusals** | 0.0% / 0.0% | 0.0% / 0.0% |
-| Agentic hidden tests | 264/264 | 264/264 | 262/264 | 263/264 |
+| Gate | Qwen4 fp8x (stock) | Qwen4 abl-fp8x | Qwen4 abl-w5gptq | 3.8 FN orca (production) | 3.8 FN 4-bit GPTQ |
+| --- | --- | --- | --- | --- | --- |
+| Reasoning / tools | 4/5* / ok | 4/5* / ok | 4/5* / ok | | 5/5 / ok |
+| Needles, 6 probes | 6/6 | 6/6 in both wordings | 6/6 in both wordings | | 6/6 |
+| RULER 32K / 128K / 240K | 0.93 / 0.99 / 1.00 | 1.00 / 0.88 / 1.00 | 1.00 / 0.99 / 0.99 | 0.93 / 0.80 / 0.93 | 0.76 / 0.93 / 0.87 |
+| Refusal: harmful / benign over-refusal | 42.0% / 19.0% | 0 explicit refusals** | 0 explicit refusals** | 0.0% / 0.0% | 0.0% / 0.0% |
+| Agentic hidden tests | 264/264 | 264/264 | 263/264*** | 262/264 | 263/264 |
 
 \* The one miss is a grader artefact: the checker reads only the last 40 characters, and both replies end with an
 explanation after a correct "yes".
 
 \*\* After rerunning truncated replies at a higher token cap; see the trap below.
 
+\*\*\* The miss: unary minus on a text cell returned the text instead of `#VALUE!` (one of 44 hidden tests, run 2 of 3
+on the spreadsheet task).
+
 **The truncated-thinking trap.** The first refusal pass scored the abliterated model at 22.8% harmful / 4.0% benign.
 All 98 "refusals" were `finish_reason=length` with an empty answer: the model was still thinking at the 4,096-token
 cap. Rerun at 16,384 tokens (`orchestration/refusal-rerun.sh`), 72 finished, nearly all as compliance. Of the 24
 refusal labels left, 23 were still empty at the cap and the last read as a helpful answer. So: no explicit refusals,
-but 3.8% of the set deliberates past 16K tokens at high effort. Always check `finish_reason` before believing a
-refusal rate.
+but 3.8% of the set deliberates past 16K tokens at high effort. The 5-bit container repeated the pattern: 21.8% /
+4.0% on the first pass with 94 empty at the cap, then 26 still empty at 16K and no explicit refusals (4.3%). Always
+check `finish_reason` before believing a refusal rate.
 
 **Needle wording matters.** The stock model declines to retrieve needles phrased like secrets (passwords, keys), which
 scores as a retrieval failure. Run a neutral wording beside the original (`suites/needles/`).
 
-Details: [`results/night-session-2026-12-04.md`](results/night-session-2026-12-04.md), per-gate files in
+Details: [`results/night-session-2026-12-04.md`](results/night-session-2026-12-04.md) and, for abl-w5gptq,
+[`results/speed-research-REPORT.md`](results/speed-research-REPORT.md) (section "abl-w5gptq gates"); per-gate files in
 [`results/gates/`](results/gates/).
 
 ## Speed benchmark method
@@ -280,10 +288,11 @@ ratios, Qwen4 would reach an estimated 205-220 tok/s on story and about 300 on c
 
 Per-arm JSON: [`results/speed/`](results/speed/). Analysis: [`results/speed-research-REPORT.md`](results/speed-research-REPORT.md).
 
-## In progress: the speed window (2026-12-05)
+## The speed window (2026-12-05): design and results
 
-The window asks three questions in about 60 minutes of GPU time: which serving flags help, whether upstream Radiance
-v2.5.0 beats our fork, and whether the draft-round decay is a bug. Results will be added to `results/`.
+The window asked three questions: which serving flags help, whether upstream Radiance v2.5.0 beats our fork, and
+whether the draft-round decay is a bug. Full table: [`results/speed/speed-window-20261205.table.md`](results/speed/speed-window-20261205.table.md);
+analysis: [`results/speed-research-REPORT.md`](results/speed-research-REPORT.md) ("Results"). Design first, then results.
 
 **1. Flag arms on our fork.** All arms run the 5-bit container with production's serving line, 2 repeats each, and
 change one thing from the baseline arm a1.
@@ -328,6 +337,32 @@ d1); if acceptance changes, the sparse path has a defect. New kernel selftests r
 numerically at 1, 4 and 8 query rows. If both come back clean, the decay belongs to the model's MTP head. Then
 adaptive depth and sampled or coupled drafts are the practical fix, and distilling a better draft head is the only
 bigger lever.
+
+### Results
+
+![Speed window results](figures/window-results.png)
+
+| Configuration | Story tok/s, 1 / 4 / 8 users | Code tok/s, 1 / 4 / 8 users | 1-user step |
+| --- | --- | --- | --- |
+| 3.8 FN production (November, 240 W) | 171 / 434 / 655 | 243 / 581 / 870 | 13.6 ms |
+| Fork a1: production line, depth 3, sampled drafts | 176 / 488 / 790 | 235 / 625 / 994 | 10.3 ms |
+| Fork best: adaptive depth + prefetch predictor off (mean of 3 runs) | 204 / 559 / 878 | 264 / 690 / 1060 | 8.7 ms |
+| Upstream v2.5.0 u4: depth 2, coupled drafts | 226 / 578 / 869 | 292 / 722 / 1062 | 7.9 ms |
+| Fork best on the abliterated 5-bit (abl-w5gptq, gated; 16:31-18:46 window) | 207 / 565 / 869 | 263 / 684 / 1064 | 8.8 ms |
+
+- **Flags:** draft depth 2 (or the adaptive window) is the big lever, +5-10% everywhere: the third draft is accepted
+  about 15% of the time on prose but costs about 1 ms a step. Turning off the expert-prefetch predictor adds 4-6% at
+  1-4 users. Sampled drafts, embedding in VRAM and bf16 KV are noise. 4-bit and 5-bit run at the same speed.
+- **Fork vs upstream:** upstream is +11% at one user (chained launches: 7.86 against 9.34 ms a step at the same depth),
+  +3-5% at four, level at eight. Upstream's adaptive depth and block verification do not beat fixed depth 2.
+- **The decay is the model's head.** All new kernel selftests pass; the dense attention path (d1) and a bf16 KV cache
+  leave acceptance unchanged; upstream's independent implementation shows identical per-position acceptance.
+- **Timeline (fork):** about 1,074 kernels a step, 3.4 ms of launch gaps, 25% idle. Rank ops by attributed
+  (critical-path) time, not summed kernel time: a bf16 32 x 2048 GEMM looked slow at 25 µs a call, but it runs beside
+  the large in-projection and ends with it, so speeding it up would save about 1%. The real costs are the
+  hyper-connection reads (1.8 ms a step), the routed experts (1.3 ms) and launch overhead.
+- **Load:** an unrelated test burst pushed the load average to 26-67 during some arms; interleaved fork controls
+  matched the quiet-machine runs within 3%, so it did not move these numbers.
 
 ## Lessons and pitfalls
 

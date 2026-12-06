@@ -1,0 +1,1 @@
+{"label": "abl-w5-a6-code-u1-r2", "users": 1, "temp": 1.0, "kind": "code", "tokens": 1024, "wall_s": 3.87, "total_tps": 264.3, "per_req_tps": 264.4, "steps": 426, "ms_step": 9.01, "tok_step_user": 2.404, "pos_accept": {"0": 0.911, "1": 0.539, "2": 0.222}}

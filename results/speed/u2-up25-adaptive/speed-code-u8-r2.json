@@ -1,0 +1,1 @@
+{"label": "u2-up25-adaptive-code-u8-r2", "users": 8, "temp": 1.0, "kind": "code", "tokens": 8192, "wall_s": 7.97, "total_tps": 1027.3, "per_req_tps": 130.9, "steps": 431, "ms_step": 18.28, "tok_step_user": 2.376, "pos_accept": {"0": 0.898, "1": 0.492, "2": 0.262}}

@@ -1,0 +1,33 @@
+# kl-up25-abl-w5gptq.yaml -- DRAFT (2026-12-05). Upstream's own KL mode (v2.5.0 keeps the fork's flags:
+# core/config.cpp:1366-1377, 1405-1406; offline run, core/main.cpp:61-99) scoring the upstream abl w5 container against
+# our EXISTING bf16 reference kld/q4m-bf16: upstream's reader takes our radiance-kld-1 directory as written
+# (core/kld.cpp:376-445: format, top 16, n_vocab 248320, docs/rows, tokens.i32, logp.f16, top.bin, rows.f32), reads
+# the tokens from it (no corpus, config.cpp:1660-1663), and writes the same report + .rows our bootstrap.py reads
+# (kld.cpp:777-809). Exits when done (docker wait), like the fork's kl step.
+#
+# Settings = session.sh's KLCOMMON + the served wire/pool, except KV: i8 (upstream refuses fp8 for qwen4exp,
+# core/engine_bringup.cpp:1369-1380). The fork measured fp8 KV as noise (+0.0003); i8 KV is unmeasured here.
+#
+# CAVEAT: the reference is the STOCK model's bf16; the candidate is abliterated, so its absolute KL includes the
+# abliteration shift. Judge upstream by the paired difference against the fork's abl-w5gptq on the same reference:
+#   kl abl-w5gptq $ML_WORK/rad/abl-w5gptq/abl-w5gptq.rad wht6 fp8      (fork, IMG=radiance-mainlobe:q4m2)
+#   python3 -I $ML_DATA/eval/kl/bootstrap.py --ref $ML_WORK/kld/q4m-bf16 \
+#     --a gates/kl/abl-w5gptq.json --b gates/kl/up25-abl-w5gptq.json --out gates/kl/up25-abl-w5gptq-vs-abl-w5gptq.json
+memory:
+  gpu-headroom-mib: 768
+models:
+  kl-up25-abl-w5gptq:
+    model: $ML_WORK/rad/up25-abl-w5gptq/up25-abl-w5gptq.rad
+    tp: 2
+    tp-wire: wht6
+    placement: expert_tiered
+    host-pool-mib: 12288
+    ngram-placement: ram
+    max-model-len: 131072
+    max-num-seqs: 8
+    max-num-batched-tokens: 8192
+    num-speculative-tokens: 0
+    p2p: off
+    kv-cache-dtype: i8
+    kld-ref: $ML_WORK/kld/q4m-bf16
+    kld-out: $ML_WORK/gates/kl/up25-abl-w5gptq.json

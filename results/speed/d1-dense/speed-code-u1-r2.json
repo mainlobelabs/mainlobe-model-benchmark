@@ -1,0 +1,1 @@
+{"label": "d1-dense-code-u1-r2", "users": 1, "temp": 1.0, "kind": "code", "tokens": 1024, "wall_s": 4.28, "total_tps": 239.4, "per_req_tps": 239.4, "steps": 402, "ms_step": 10.56, "tok_step_user": 2.547, "pos_accept": {"0": 0.943, "1": 0.491, "2": 0.306}}

@@ -1,0 +1,1 @@
+{"label": "u3-up25-block-code-u1-r1", "users": 1, "temp": 1.0, "kind": "code", "tokens": 1024, "wall_s": 3.57, "total_tps": 286.8, "per_req_tps": 286.9, "steps": 398, "ms_step": 8.88, "tok_step_user": 2.573, "pos_accept": {"0": 0.927, "1": 0.547, "2": 0.277}}
