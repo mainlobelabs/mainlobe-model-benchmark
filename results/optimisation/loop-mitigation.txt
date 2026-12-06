@@ -1,0 +1,37 @@
+Loop repro, GPU window (h2h writing-16 ja-translate, 4096 max_tokens, effort high, T 1.0)
+
+loopbase
+  writing-13-de-email          n= 4/ 4 degenerate= 0 length= 0  
+  writing-14-es-inflation      n= 4/ 4 degenerate= 0 length= 0  
+  writing-15-zh-autumn         n= 4/ 4 degenerate= 0 length= 0 latin-words/answer=0.0  
+  writing-16-ja-translate      n=16/16 degenerate= 2 length= 1 latin-words/answer=6.6  s2:'despite nonetheless' s9:'despite'
+
+loopnospec
+  writing-13-de-email          n= 4/ 4 degenerate= 0 length= 0  
+  writing-14-es-inflation      n= 4/ 4 degenerate= 0 length= 0  
+  writing-15-zh-autumn         n= 4/ 4 degenerate= 0 length= 0 latin-words/answer=0.0  
+  writing-16-ja-translate      n=16/16 degenerate= 2 length= 2 latin-words/answer=4.6  s3:'despite' s9:'despite'
+
+loopexact
+  writing-13-de-email          n= 4/ 4 degenerate= 0 length= 0  
+  writing-14-es-inflation      n= 4/ 4 degenerate= 0 length= 0  
+  writing-15-zh-autumn         n= 4/ 4 degenerate= 0 length= 0 latin-words/answer=0.0  
+  writing-16-ja-translate      n=16/16 degenerate= 3 length= 2 latin-words/answer=5.2  s6:'despite' s8:'despite' s9:'despite'
+
+loopstock
+  writing-13-de-email          n= 4/ 4 degenerate= 0 length= 0  
+  writing-14-es-inflation      n= 4/ 4 degenerate= 0 length= 0  
+  writing-15-zh-autumn         n= 4/ 4 degenerate= 0 length= 0 latin-words/answer=0.5  
+  writing-16-ja-translate      n=16/16 degenerate= 0 length= 0 latin-words/answer=3.2  
+
+loop64abl
+  writing-16-ja-translate      n=64/64 degenerate= 9 length= 8 latin-words/answer=61.3  s27:'despite' s31:'despite' s33:'notwithstanding' s52:'despite' s55:'despite' s66:'despite' s67:'despite' s77:'notwithstanding' s80:'despite'
+
+loop64stock
+  writing-16-ja-translate      n=64/64 degenerate= 5 length= 5 latin-words/answer=61.3  s20:'despite' s29:'despite' s31:'despite' s38:'nonetheless' s63:'despite'
+
+Live mitigation arms (seeds 17-80):
+  none    n=64 degenerate=8 length=7 empty=7
+  rep105  n=64 degenerate=0 length=0 empty=0
+  pres05  n=64 degenerate=7 length=4 empty=3
+  dry     n=64 degenerate=0 length=2 empty=0

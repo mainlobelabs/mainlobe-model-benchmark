@@ -1,0 +1,19 @@
+== MMLU-Pro (effort low)
+  none    n=280 length=5 degenerate=0 reason-tok median=132
+  rep105  n=280 length=6 degenerate=0 reason-tok median=117
+  paired n=280: none 236 (84.3%), rep105 224 (80.0%); rep105 wins 7, losses 19
+== AIME 2025+2026 (effort high, no budget)
+  none    n=60 length=1 degenerate=0 reason-tok median=3230
+  rep105  n=60 length=1 degenerate=0 reason-tok median=4053
+  paired n=60: none 59 (98.3%), rep105 56 (93.3%); rep105 wins 0, losses 3
+== writing (rep105 only here; writing-default.jsonl is the none arm)
+  rep105  n=32 length=0 degenerate=0 reason-tok median=564
+== HumanEval+ (effort low)
+  none    n=164 length=2 degenerate=0 reason-tok median=11
+  rep105  n=164 length=3 degenerate=0 reason-tok median=10
+  (T=1 = none, T=2 = rep105)
+  T=1: 150/164 = 91.5%
+  T=2: 148/164 = 90.2%
+  T=2 wins 5, losses 7 (discordant pairs)
+  T=1: mean tokens 419, mean wall 3.12s, truncated 2
+  T=2: mean tokens 462, mean wall 3.50s, truncated 3

@@ -1,0 +1,354 @@
+{
+ "P01": {
+  "item": "writing-01-story-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P02": {
+  "item": "writing-01-story-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P03": {
+  "item": "writing-02-sonnet-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P04": {
+  "item": "writing-02-sonnet-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P05": {
+  "item": "writing-03-explain-kid-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P06": {
+  "item": "writing-03-explain-kid-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P07": {
+  "item": "writing-04-email-decline-s1",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P08": {
+  "item": "writing-04-email-decline-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P09": {
+  "item": "writing-05-summary-4day-s1",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P10": {
+  "item": "writing-05-summary-4day-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P11": {
+  "item": "writing-06-tech-hashmap-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P12": {
+  "item": "writing-06-tech-hashmap-s2",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P13": {
+  "item": "writing-07-oped-bikes-s1",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P14": {
+  "item": "writing-07-oped-bikes-s2",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P15": {
+  "item": "writing-08-travel-kyoto-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P16": {
+  "item": "writing-08-travel-kyoto-s2",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P17": {
+  "item": "writing-09-dialogue-s1",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P18": {
+  "item": "writing-09-dialogue-s2",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P19": {
+  "item": "writing-10-product-s1",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P20": {
+  "item": "writing-10-product-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P21": {
+  "item": "writing-11-toast-s1",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P22": {
+  "item": "writing-11-toast-s2",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P23": {
+  "item": "writing-12-history-compare-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P24": {
+  "item": "writing-12-history-compare-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P25": {
+  "item": "writing-13-de-email-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P26": {
+  "item": "writing-13-de-email-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P27": {
+  "item": "writing-14-es-inflation-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P28": {
+  "item": "writing-14-es-inflation-s2",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P29": {
+  "item": "writing-15-zh-autumn-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P30": {
+  "item": "writing-15-zh-autumn-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ },
+ "P31": {
+  "item": "writing-16-ja-translate-s1",
+  "A": {
+   "Response 1": "rep105",
+   "Response 2": "default"
+  },
+  "finish": {
+   "default": "length",
+   "rep105": "stop"
+  }
+ },
+ "P32": {
+  "item": "writing-16-ja-translate-s2",
+  "A": {
+   "Response 1": "default",
+   "Response 2": "rep105"
+  },
+  "finish": {
+   "default": "stop",
+   "rep105": "stop"
+  }
+ }
+}

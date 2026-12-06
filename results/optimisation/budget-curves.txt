@@ -1,0 +1,28 @@
+
+=== effort low: 123 traces; reasoning tokens median 4052, p90 51128, max 163840; finish {'length': 3, 'stop': 120}
+  budget   hit% missing  aime25  aime26  hmmt25  hmmt26     ALL mean tok
+    2048   62.6       0    46.7    56.7    46.7    36.4    46.3     2487
+    4096   49.6       0    63.3    73.3    70.0    54.5    65.0     3631
+    8192   33.3       0    76.7    80.0    63.3    63.6    70.7     5255
+   16384   23.6       0    76.7    86.7    76.7    69.7    77.2     7505
+   32768   13.8       0    80.0    90.0    80.0    75.8    81.3    10604
+   65536    7.3       0    83.3    93.3    93.3    84.8    88.6    14280
+  131072    2.4       0    86.7    93.3    90.0    87.9    89.4    17585
+     inf    0.0       0    86.7    93.3    90.0    87.9    89.4    18358
+
+=== effort xhigh: 246 traces; reasoning tokens median 5776, p90 48701, max 163840; finish {'length': 7, 'stop': 239}
+  budget   hit% missing  aime25  aime26  hmmt25  hmmt26     ALL mean tok
+    2048   69.5     171    36.7    36.7    23.3    22.7    29.7     1480
+    4096   58.1       1    66.7    76.7    50.0    43.9    58.9     3876
+    8192   43.5       1    71.7    80.0    61.7    57.6    67.5     5878
+   16384   28.0       1    80.0    86.7    75.0    68.2    77.2     8622
+   32768   16.7       1    86.7    95.0    85.0    72.7    84.6    12065
+   65536    8.1       1    91.7    96.7    88.3    81.8    89.4    15640
+  131072    2.8       1    93.3    96.7    93.3    83.3    91.5    18432
+     inf    0.0       0    91.7    96.7    91.7    83.3    90.7    19795
+
+=== all efforts, no thinking budget (123 problems; xhigh 2 seeds)
+off    n=123 accuracy  43.9%  tokens median 1318 mean 2832
+low    n=123 accuracy  89.4%  tokens median 4697 mean 18358
+high   n=123 accuracy  95.1%  tokens median 6724 mean 19098
+xhigh  n=246 accuracy  90.7%  tokens median 6713 mean 19795

@@ -1,14 +1,16 @@
 # Local-LLM comparison: Qwen4-35B-A3B vs Qwen3.8-Flash-Next
 
 How we test and benchmark a candidate model against production on two local GPUs, with every suite, script,
-recipe and result we used, so the method can be replicated. As of 2026-12-05.
+recipe and result we used, so the method can be replicated. As of 2026-12-06. The engine is
+[mainlobe](https://github.com/mainlobelabs/mainlobe), an open-source fork of Radiance.
 
 | Folder | What is in it |
 | --- | --- |
 | [`suites/`](suites/README.md) | The test suites: speed, smoke, reasoning/tools, needles, RULER, refusal, agentic coding, KL corpus and scorer |
 | [`orchestration/`](orchestration/) | Our GPU-window runner, conversion and build scripts (written for our box; read them as worked examples) |
 | [`recipes/`](recipes/) | Radiance quantisation recipes for each container we built |
-| [`results/`](results/) | Raw results: KL runs and bootstraps, gate scores, per-arm speed JSON, our running notes |
+| [`results/`](results/) | Raw results: KL runs and bootstraps, gate scores, per-arm speed JSON, the head-to-head, our running notes |
+| [`results/optimisation/`](results/optimisation/README.md) | The post-deployment study: thinking budget, output length, effort levels, 512K/1M context, memory |
 | [`figures/`](figures/) | The charts in this README |
 
 ## What we compare and why
@@ -36,10 +38,16 @@ changed to xhigh / high / low / off, so a server default of `medium` errors out.
 2. Behaviour gates (agentic tool use, long-context retrieval, refusals) at or above production.
 3. Speed at 1, 4 and 8 concurrent users, with production's serving settings on both sides.
 
-**Where it stands (2026-12-05).** The abliterated model at fp8 passes every quality gate at production's level or
-better. After the speed window, Qwen4 at 5 bits is clearly faster than production: +19-34% on story and +9-22% on code
-with serving flags alone on our fork, and +32-33% / +20-24% on upstream Radiance v2.5.0. The draft-acceptance decay
-turned out to be the model's own MTP head, not our port.
+**Where it stands (2026-12-06).** Qwen4-35B-A3B (abliterated, 5-bit GPTQ) replaced production on 2026-12-05.
+- **Gates.** It passes every quality gate at production's level: agentic 263/264, needles 6/6, RULER 1.00/0.99/0.99,
+  no explicit refusals.
+- **Head-to-head.** Against Qwen3.8-Flash-Next it is level on quality (AIME 2025 27 vs 28 of 30, MMLU-Pro 82.1 vs
+  83.9 %, blind writing level on completed replies) and finishes the same work in less than half the time.
+- **Speed.** Speed with serving flags alone on our fork is +19-34 % on prose and +9-22 % on code. Upstream Radiance
+  v2.5.0 matched it on KL but missed the agentic gate, so production stays on the fork. The draft-acceptance decay is
+  the model's own MTP head, not our port.
+- **Optimisation.** The [optimisation study](results/optimisation/README.md) then raised the context window to 512K
+  and the thinking budget to 64K. Those were the measured wins.
 
 ## Hardware and serving stack
 
