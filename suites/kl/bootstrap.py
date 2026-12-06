@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Assistant-token KL against bf16 Orca, with document-level bootstrap CIs, from Radiance's KL mode.
+"""Assistant-token KL against the model's own bf16 output, with document-level bootstrap CIs, from Radiance's KL mode.
 
     python3 bootstrap.py --ref REF_DIR --a CURRENT.json [--b NEW.json] [--boot 5000] [--out report.json]
 
-REF_DIR is the --kld-record directory of the bf16 Orca reference (its kld.json lists the documents in corpus
+REF_DIR is the --kld-record directory of the bf16 reference (its kld.json lists the documents in corpus
 order, with tokens and score_from). Each candidate is the --kld-out FILE of a --kld-ref run; FILE.rows holds
 [positions, 4] float32 per scored position, in reference order: KL(P_bf16 || Q), NLL_q, NLL_p, top-1 agreement.
 

@@ -3,7 +3,7 @@
 All arms ran on the production engine image and the abl-w5gptq container unless noted, with production's flags
 (including `--draft-window adaptive` and `RADIANCE_ML_NO_XPREFETCH=1`) plus the listed overrides. Speed: the
 `t0load` prose and code runs at 1/4/8 users, one repeat each, box load 20-26 from other jobs (single repeats are
-within about 5 %). Long context: [suites/optimisation/longprobe.py](../../suites/optimisation/longprobe.py) (time to
+within about 5 %). Long context: [suites/optimisation/longprobe.py](../../../../suites/optimisation/longprobe.py) (time to
 first token streamed; decode measured by sending the same prompt again from the prefix cache, thinking off,
 1,024 tokens, one sequence alone).
 

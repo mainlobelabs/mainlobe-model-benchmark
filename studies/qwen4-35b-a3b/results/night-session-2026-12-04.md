@@ -14,7 +14,7 @@ Image radiance-mainlobe:q4m (qwen4moe/port @ 30fd645f), tp2, cards at 210 W (3.8
 - fp8x speed (plain switches) is ~12-16 % below 3.8 FN production at 1 user, close at 8 users.
 
 ## Gates (tier-2 harness, same tools/sets as 3.8 FN's)
-| gate | Qwen4 fp8x (stock) | Qwen4 abl-fp8x | 3.8 FN orca (prod) | 3.8 FN r0i6g (GPTQ) |
+| gate | Qwen4 fp8x (stock) | Qwen4 abl-fp8x | 3.8 FN public container (ORCA) | 3.8 FN r0i6g (GPTQ, production) |
 |---|---|---|---|---|
 | reasoning / tools | 4/5* / ok | 4/5* / ok | | 5/5 / ok |
 | needles 128k+255k (Strata / neutral) | 6/6 / not run** | 6/6 / 6/6 | | 6/6 |

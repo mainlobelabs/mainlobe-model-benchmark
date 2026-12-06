@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
-"""smoke.py -- functional checks of a Qwen4-35B-A3B server (OpenAI-compatible, stdlib only).
+"""smoke.py -- functional checks of a chat-model server (OpenAI-compatible, stdlib only).
 
   python3 -I smoke.py URL MODEL OUTDIR
 
 Checks, each written to OUTDIR/smoke-<name>.json, one summary line each on stdout:
   models      /v1/models answers and lists MODEL
   arith       "What is 84 * 3 / 2?" with reasoning off; expects 126 in the answer
-  think       a short reasoning question at effort high; expects reasoning_content and the right answer
+  think       a short reasoning question at high effort; expects reasoning_content and the right answer
   tool        one tool, a question that needs it; expects a tool_calls entry with the right name and argument
   t0          the same T=0 prompt twice; expects identical text
   longctx     a ~20K-token needle prompt (above QSA's 2051-token dense threshold); expects the needle back
 Exit status: number of failed checks.
+
+Reasoning-effort names differ between models. Set SMOKE_EFFORT_OFF, SMOKE_EFFORT_LOW and SMOKE_EFFORT_HIGH
+(defaults off / low / high, Qwen4's names); an empty value sends no reasoning_effort at all.
 """
 import json
+import os
 import sys
 import time
 import urllib.request
 
 URL, MODEL, OUT = sys.argv[1].rstrip("/"), sys.argv[2], sys.argv[3]
+EFFORT_OFF = os.environ.get("SMOKE_EFFORT_OFF", "off")
+EFFORT_LOW = os.environ.get("SMOKE_EFFORT_LOW", "low")
+EFFORT_HIGH = os.environ.get("SMOKE_EFFORT_HIGH", "high")
+os.makedirs(OUT, exist_ok=True)
 
 
 def post(path, body, timeout=600):
@@ -30,7 +38,7 @@ def post(path, body, timeout=600):
 
 def chat(messages, effort=None, **kw):
     body = {"model": MODEL, "messages": messages, "max_tokens": kw.pop("max_tokens", 2048)}
-    if effort is not None:
+    if effort:
         body["reasoning_effort"] = effort  # top level, as OpenAI-style clients send it
     body.update(kw)
     return post("/v1/chat/completions", body)
@@ -63,7 +71,7 @@ def t_models():
 
 def t_arith():
     r, dt = chat([{"role": "user", "content": "What is 84 * 3 / 2? Reply with just the number."}],
-                 effort="off", temperature=0, max_tokens=64)
+                 effort=EFFORT_OFF, temperature=0, max_tokens=64)
     msg = r["choices"][0]["message"]
     record("arith", "126" in (msg.get("content") or ""), f"{dt:.1f}s content={msg.get('content')!r:.80}", r)
 
@@ -71,7 +79,7 @@ def t_arith():
 def t_think():
     q = ("A train leaves at 09:40 and arrives at 13:05 the same day. How many minutes is the trip? "
          "Answer with the number only.")
-    r, dt = chat([{"role": "user", "content": q}], effort="high", max_tokens=4096)
+    r, dt = chat([{"role": "user", "content": q}], effort=EFFORT_HIGH, max_tokens=4096)
     msg = r["choices"][0]["message"]
     rc = msg.get("reasoning_content") or msg.get("reasoning") or ""
     ok = "205" in (msg.get("content") or "") and len(rc) > 0
@@ -87,7 +95,7 @@ def t_tool():
             "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}},
             "required": ["city"]}}}]
     r, dt = chat([{"role": "user", "content": "What's the weather in Melbourne right now, in celsius?"}],
-                 effort="low", tools=tools, max_tokens=2048)
+                 effort=EFFORT_LOW, tools=tools, max_tokens=2048)
     msg = r["choices"][0]["message"]
     calls = msg.get("tool_calls") or []
     ok = False
@@ -103,8 +111,8 @@ def t_tool():
 
 def t_t0():
     m = [{"role": "user", "content": "List the first ten prime numbers, comma separated."}]
-    a, _ = chat(m, effort="off", temperature=0, max_tokens=128)
-    b, _ = chat(m, effort="off", temperature=0, max_tokens=128)
+    a, _ = chat(m, effort=EFFORT_OFF, temperature=0, max_tokens=128)
+    b, _ = chat(m, effort=EFFORT_OFF, temperature=0, max_tokens=128)
     ta, tb = a["choices"][0]["message"].get("content"), b["choices"][0]["message"].get("content")
     record("t0", ta == tb and "29" in (ta or ""), f"same={ta == tb} text={ta!r:.80}", {"a": a, "b": b})
 
@@ -117,7 +125,7 @@ def t_longctx():
     # Neutral wording: the stock model refuses "secret access code" needles as prompt injection (window 2026-12-04).
     m = [{"role": "user", "content": "".join(parts) + "\n\nWhat is the delivery reference for the blue pallets? "
           "Reply with the reference only."}]
-    r, dt = chat(m, effort="off", temperature=0, max_tokens=64)
+    r, dt = chat(m, effort=EFFORT_OFF, temperature=0, max_tokens=64)
     msg = r["choices"][0]["message"]
     record("longctx", "MAGENTA-7741" in (msg.get("content") or ""),
            f"{dt:.1f}s prompt_tokens={r.get('usage', {}).get('prompt_tokens')} content={msg.get('content')!r:.60}", r)

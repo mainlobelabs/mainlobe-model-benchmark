@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generation driver for the MAINLOBE GPU windows (a test server, never production).
+"""Generation driver for test-server runs (never production).
 
     # gates: same input and output format as gen/generate.py, but up to --concurrency requests at once
     python3 -I gen_drive.py --url http://127.0.0.1:8092 --in $ML_DATA/eval/refusal/gen_requests.jsonl \
@@ -10,7 +10,8 @@
         --stop-glob '$ML_DATA/grams/mtp-r0np/gram.r*.blk.48.ffn_gate_up_exps.bin' --stop-count 2
 
 Why not gen/generate.py: it is the production generator (hard cap of 2 in flight, it yields to production's /stats,
-and its STOP file is shared with the overnight generation job). This one refuses :8088.
+and its STOP file is shared with the overnight generation job). This one refuses the production port:
+BENCH_PROTECTED_PORT, default 8088 (ours); set it to yours, or to an empty string to switch the guard off.
 
 Output lines match generate.py's ({"id","ok","finish_reason","content","reasoning_content","tool_calls","usage",
 "elapsed_s"}), so eval/refusal/classify.py and eval/longctx/score_ruler.py read them unchanged. Resumable: ids
@@ -63,8 +64,9 @@ def main():
     ap.add_argument("--stop-glob", default=None, help="stop dispatching once this glob matches --stop-count files")
     ap.add_argument("--stop-count", type=int, default=1)
     a = ap.parse_args()
-    if a.url.rstrip("/").endswith(":8088"):
-        sys.exit("refusing: :8088 is production")
+    port = os.environ.get("BENCH_PROTECTED_PORT", "8088")
+    if port and a.url.rstrip("/").endswith(":" + port):
+        sys.exit(f"refusing: :{port} is the protected production port (BENCH_PROTECTED_PORT)")
     items, seen = [], set()
     for p in a.inp:
         for line in open(p):

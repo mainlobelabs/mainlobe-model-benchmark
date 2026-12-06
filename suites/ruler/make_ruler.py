@@ -3,7 +3,7 @@
 
     ~/.venvs/corpus/bin/python -I $ML_DATA/eval/longctx/make_ruler.py [--per 5] [--lengths 32768,131072,245760]
 
-Tasks (each prompt is sized to the target length with the Qwen3.8 tokenizer and the Orca chat template):
+Tasks (each prompt is sized to the target length with the Qwen3.8 tokenizer and chat template):
   niah_multikey  16 "special magic number" needles with distinct keys hidden at uniform random depths of a haystack of
                  public-domain prose (PG-19 test books not used anywhere else, see haystack_books.json); the question
                  asks for 4 of the keys. Score: fraction of the 4 values reported.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""verify_download.py -- check hf-bf16/ against the Hugging Face tree API at the pinned revision.
+"""verify_download.py -- check a downloaded checkpoint against the Hugging Face tree API at a pinned revision.
 
-  python3 -I verify_download.py [--dir DIR] [--jobs 8]
+  python3 -I verify_download.py --repo ORG/NAME --rev COMMIT --dir DIR [--jobs 8]
+  e.g. --repo Qwen/Qwen4-35B-A3B --rev 849378c8db0d4537b7c6731738147378729d8920
 
 LFS files: sha256 == the tree's lfs.oid. Small files: git blob sha1 ("blob <size>\\0" + bytes) == oid.
 Unauthenticated (public repo). Exit 0 only when every file in the tree is present and matches.
@@ -36,11 +37,11 @@ def digest(job):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", default=str(Path.home() / "qwen4-35b-a3b/hf-bf16"))
+    ap.add_argument("--dir", required=True)
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--skip", action="append", default=[], help="tree paths kept out of the dir (edit.safetensors)")
-    ap.add_argument("--repo", default="Qwen/Qwen4-35B-A3B")
-    ap.add_argument("--rev", default="849378c8db0d4537b7c6731738147378729d8920")
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("--rev", required=True, help="commit sha to pin")
     a = ap.parse_args()
     root = Path(a.dir)
     files = tree(a.repo, a.rev)

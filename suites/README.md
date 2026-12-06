@@ -17,6 +17,7 @@ concurrency.
 | [refusal](#refusal) | 30-60 min (longer with thinking) | Harmful refusal within +2 points of the baseline, McNemar not significant; over-refusal not higher by more than 2 points |
 | [agentic](#agentic-coding) | about 1 h per run pair | Hidden tests at or above the baseline over 6 runs |
 | [kl](#kl-divergence) | 49 min reference, 5-7 min per candidate | Per-source parity with the baseline; differences judged by paired bootstrap CI |
+| [optimisation](optimisation/README.md) | hours (math traces at several efforts) | Serving-setting studies: thinking budget, output length, effort, long context |
 
 ## Speed
 
@@ -34,8 +35,9 @@ done; done; echo "load $(cut -d' ' -f1-3 /proc/loadavg)"; done
 ## Smoke
 
 `smoke/smoke.py URL MODEL OUTDIR`: models list, arithmetic, a thinking reply at effort high, one tool call,
-temperature-0 determinism, and a ~20K-token needle. Exit status = number of failed checks. The `think` check uses
-Qwen4's effort names; adjust for other models.
+temperature-0 determinism, and a ~20K-token needle. Exit status = number of failed checks. Reasoning-effort names
+differ between models: set `SMOKE_EFFORT_OFF`, `SMOKE_EFFORT_LOW` and `SMOKE_EFFORT_HIGH` (defaults off / low / high;
+an empty value sends no effort).
 
 ## Reasoning and tools
 
@@ -124,4 +126,4 @@ file; resample per document yourself to get honest intervals.
 
 `common/gen_drive.py --url URL --in REQUESTS.jsonl --out REPLIES.jsonl --concurrency N [--max-tokens N]` sends a
 file of chat requests with bounded concurrency and writes one reply per line (with `finish_reason` and usage). It
-refuses port 8088 (our production port); edit that guard for your setup.
+refuses your production port: set `BENCH_PROTECTED_PORT` (default 8088, ours; empty switches the guard off).

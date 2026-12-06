@@ -1,6 +1,6 @@
 # Optimisation suite
 
-The scripts behind [results/optimisation/](../../results/optimisation/README.md). Standard-library Python except where
+The scripts behind the [optimisation study](../../studies/qwen4-35b-a3b/results/optimisation/README.md). Standard-library Python except where
 noted. They read three environment variables: `ML_WORK` (working directory: requests, results), `ML_EVAL` (evaluation
 data, e.g. AIME 2025) and `ML_DATA` (the PG-19 parquet used for long-output prompts).
 

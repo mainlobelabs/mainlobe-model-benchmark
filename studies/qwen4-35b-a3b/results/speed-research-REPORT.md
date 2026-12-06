@@ -90,7 +90,7 @@ The abliterated checkpoint (OpenUncensored @15ce532f) was converted with the 5-b
 Grams (89 min CPU, 44 GB), then run through the full gates on the fork (plain SERVE, as abl-fp8x) and one best-flags
 speed arm. The cards were at 210 W.
 
-| gate | abl-w5gptq | abl-fp8x | 3.8 FN orca (prod) |
+| gate | abl-w5gptq | abl-fp8x | 3.8 FN public container (ORCA) |
 |---|---|---|---|
 | smoke | 6/6 | not run | |
 | reasoning / tools | 4/5* / ok | 4/5* / ok | |

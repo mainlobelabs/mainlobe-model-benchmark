@@ -2,9 +2,9 @@
 
 Five questions about the deployed model (Qwen4-35B-A3B abliterated, 5-bit GPTQ, on mainlobe), answered by measurement.
 Quality and token counts were measured against the live server with a polite driver
-([suites/optimisation/live_drive.py](../../suites/optimisation/live_drive.py): it never takes more than a few of the
+([suites/optimisation/live_drive.py](../../../../suites/optimisation/live_drive.py): it never takes more than a few of the
 server's eight slots and yields whenever real traffic queues). Context and memory arms ran in a GPU window
-([window.md](window.md)). Speeds are at a 210 W power cap. Scripts: [suites/optimisation/](../../suites/optimisation/).
+([window.md](window.md)). Speeds are at a 210 W power cap. Scripts: [suites/optimisation/](../../../../suites/optimisation/).
 
 ## 1. Thinking budget: 32K is too low, 64K captures most of the gain
 

@@ -6,7 +6,7 @@
 Per task and length: mean score (niah_multikey: fraction of the 4 values; vt: recall of the 5 chain variables, with
 precision against the distractor chains shown separately; cwe: recall of the 10 common words). Only the visible
 answer (content) is scored, not the reasoning. Gate (with qa-quant-calibration.md §5/§6): a candidate's per-length
-mean must not fall more than one item's worth below bf16 Orca's, and 240K must not collapse relative to 32K.
+mean must not fall more than one item's worth below the baseline's, and 240K must not collapse relative to 32K.
 """
 import json, re, sys
 from collections import defaultdict
